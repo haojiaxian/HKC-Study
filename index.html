@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HKC 学习台 · 下载安装（学习台 / 遥控器 / 手机版）</title>
+<link rel="icon" href="icon-192.png">
+<style>
+  :root{
+    --bg:#080a14;
+    --g1:#a855f7; --g2:#3b82f6;
+    --tx:#eef1fb; --tx2:#98a0bd; --tx3:#6b7391;
+    --card:rgba(255,255,255,.045);
+    --line:rgba(255,255,255,.09);
+    --grad:linear-gradient(135deg,#a855f7,#3b82f6);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--tx); overflow-x:hidden;
+    font:16px/1.75 "Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+  .bg::before,.bg::after{content:"";position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
+  .bg::before{width:760px;height:760px;left:-260px;top:-320px;background:radial-gradient(circle,rgba(168,85,247,.5),transparent 68%)}
+  .bg::after{width:820px;height:820px;right:-300px;top:120px;background:radial-gradient(circle,rgba(59,130,246,.45),transparent 68%)}
+  .grid{position:fixed;inset:0;z-index:-1;
+    background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:64px 64px;mask-image:radial-gradient(circle at 50% 0,#000 30%,transparent 78%)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(8,10,20,.72);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:12px;height:66px}
+  .logo{width:36px;height:36px;border-radius:10px;background:var(--grad);display:grid;place-items:center;
+    font-weight:800;font-size:12px;color:#080a14;letter-spacing:.5px;box-shadow:0 6px 20px rgba(124,80,255,.4)}
+  .brand b{font-size:15.5px;letter-spacing:.6px}
+  .brand span{color:var(--tx3);font-size:12px;margin-left:8px}
+  nav .sp{flex:1}
+  nav a.mini{color:var(--tx2);text-decoration:none;font-size:13.5px;padding:6px 10px;border-radius:8px;transition:.2s}
+  nav a.mini:hover{color:#fff;background:rgba(255,255,255,.07)}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;text-decoration:none;
+    border-radius:12px;padding:11px 20px;font:inherit;font-weight:700;transition:.2s;white-space:nowrap}
+  .btn.p{background:var(--grad);color:#080a14;box-shadow:0 10px 26px rgba(124,80,255,.32)}
+  .btn.p:hover{transform:translateY(-1px);box-shadow:0 14px 32px rgba(124,80,255,.45)}
+  .btn.s{background:rgba(255,255,255,.06);color:var(--tx);border:1px solid var(--line)}
+  .btn.s:hover{background:rgba(255,255,255,.12)}
+  .btn.lg{padding:15px 26px;font-size:16px;border-radius:14px}
+  .btn.sm{padding:9px 16px;font-size:13.5px;border-radius:10px}
+
+  .hero{padding:76px 0 26px;text-align:center;position:relative}
+  .pill{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:#c9b8ff;
+    background:rgba(168,85,247,.14);border:1px solid rgba(168,85,247,.3);padding:6px 14px;border-radius:999px}
+  .dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399}
+  h1{font-size:clamp(32px,5vw,56px);line-height:1.16;letter-spacing:-.5px;margin:22px 0 16px;font-weight:800}
+  h1 em{font-style:normal;background:linear-gradient(120deg,#c084fc,#60a5fa 60%,#38bdf8);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--tx2);font-size:17px;max-width:660px;margin:0 auto 30px}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;color:var(--tx3);font-size:12.5px}
+  .meta i{font-style:normal;color:#8fd3a8}
+
+  /* 三个下载卡 */
+  .dlgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px;text-align:left}
+  .dlcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 22px;
+    overflow:hidden;transition:.26s;display:flex;flex-direction:column}
+  .dlcard:hover{transform:translateY(-3px);border-color:rgba(168,85,247,.42);background:rgba(255,255,255,.065)}
+  .dlcard::after{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--grad);opacity:.85}
+  .dlcard .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;margin-bottom:13px;
+    background:linear-gradient(135deg,rgba(168,85,247,.26),rgba(59,130,246,.26));border:1px solid rgba(168,85,247,.32)}
+  .dlcard h3{font-size:17px;margin-bottom:4px}
+  .dlcard .sz{color:var(--tx3);font-size:12.5px;margin-bottom:12px}
+  .dlcard p{font-size:13.4px;color:var(--tx2);line-height:1.7;flex:1}
+  .dlcard .btn{margin-top:16px;justify-content:center}
+
+  section{padding:34px 0}
+  h2{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.2px;margin-bottom:8px}
+  .lead{color:var(--tx2);font-size:15px;margin-bottom:26px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 24px;
+    overflow:hidden;transition:.28s;backdrop-filter:blur(6px);display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-3px);border-color:rgba(168,85,247,.42);background:rgba(255,255,255,.065)}
+  .card::after{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--grad);opacity:.85}
+  .card .ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:21px;margin-bottom:14px;
+    background:linear-gradient(135deg,rgba(168,85,247,.26),rgba(59,130,246,.26));border:1px solid rgba(168,85,247,.32)}
+  .card h3{font-size:18px;margin-bottom:6px}
+  .card .tagline{color:var(--tx3);font-size:13px;margin-bottom:16px}
+  .card ul{list-style:none;display:grid;gap:9px;flex:1}
+  .card li{font-size:13.8px;color:var(--tx2);padding-left:22px;position:relative;line-height:1.6}
+  .card li::before{content:"";position:absolute;left:4px;top:9px;width:6px;height:6px;border-radius:2px;
+    background:linear-gradient(135deg,#a855f7,#3b82f6)}
+  .card .btn{margin-top:20px;justify-content:center}
+
+  .shots{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .shot{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.28s}
+  .shot:hover{border-color:rgba(59,130,246,.4)}
+  .shot img{width:100%;height:300px;object-fit:cover;object-position:top center;display:block;background:#05070f}
+  .shot .cap{padding:11px 15px;font-size:13px;color:var(--tx2);border-top:1px solid var(--line)}
+  .shot .cap b{color:var(--tx);font-weight:600}
+
+  .addr{display:grid;gap:10px;margin-top:6px}
+  .addr div{background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:12px;padding:12px 15px;
+    font-family:Consolas,"Courier New",monospace;font-size:13.6px;color:#c9b8ff;word-break:break-all}
+  .addr div span{color:var(--tx3);font-family:inherit;font-size:12.5px;margin-right:10px}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .step .n{width:32px;height:32px;border-radius:10px;background:var(--grad);color:#080a14;font-weight:800;
+    display:grid;place-items:center;font-size:14px;margin-bottom:13px}
+  .step h4{font-size:15px;margin-bottom:6px}
+  .step p{font-size:13.3px;color:var(--tx2);line-height:1.65}
+
+  .faq{display:grid;gap:10px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 18px;transition:.2s}
+  details[open]{border-color:rgba(168,85,247,.34);background:rgba(255,255,255,.06)}
+  summary{cursor:pointer;padding:15px 0;font-size:14.5px;font-weight:600;list-style:none;display:flex;align-items:center;gap:10px}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"+";color:#a78bfa;font-weight:800;width:14px}
+  details[open] summary::before{content:"−"}
+  details p{color:var(--tx2);font-size:13.6px;padding:0 0 16px 24px;line-height:1.75}
+  details code{background:rgba(255,255,255,.09);padding:1px 6px;border-radius:5px;font-size:12.6px;color:#c9b8ff}
+
+  .cta{margin:56px 0 20px;border-radius:24px;padding:38px 30px;text-align:center;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,rgba(168,85,247,.18),rgba(59,130,246,.16));border:1px solid rgba(168,85,247,.3)}
+  .cta h2{font-size:26px}
+  .cta p{color:var(--tx2);font-size:14.5px;margin:6px 0 22px}
+  .cta .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--tx3);font-size:12.5px;text-align:center;line-height:2}
+
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.9,.3,1)}
+  .rv.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .dlgrid{grid-template-columns:1fr}
+    .cards,.shots,.steps{grid-template-columns:1fr}
+    .hero{padding:52px 0 20px}
+    nav a.mini{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="grid"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">HKC</div>
+    <div class="brand"><b>HKC 学习台</b><span>v1.0 · 两个电脑包 + 手机版</span></div>
+    <div class="sp"></div>
+    <a class="mini" href="#dl">下载</a>
+    <a class="mini" href="#shots">界面预览</a>
+    <a class="mini" href="#phone">手机版</a>
+    <a class="mini" href="#faq">常见问题</a>
+    <a class="btn p sm" href="#dl">下载</a>
+  </div>
+</nav>
+
+<header class="hero wrap" id="dl">
+  <span class="pill"><i class="dot"></i>v1.0 正式版 · 三个包各装各的 · 无捆绑</span>
+  <h1>两个安装包，<em>各装各的</em></h1>
+  <p class="sub">学习台和遥控器现在是两个独立的安装包，想装哪个点哪个，装完各自能在「设置 → 应用」里单独卸载；手机不用装包，浏览器打开就能用，还能添加到桌面变成图标。</p>
+
+  <div class="dlgrid">
+    <div class="dlcard rv">
+      <div class="ico">📚</div>
+      <h3>HKC 学习台</h3>
+      <div class="sz">Windows 安装包 · 196 MB</div>
+      <p>打卡、口算、背单词、古诗、编程闯关、错题本、番茄钟、年级设置，以及家长中心（密码、使用时间限制、限制程序、防重装重置）。</p>
+      <a class="btn p" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.0.0/HKC-Study-Setup-v1.0.0.exe" download><span>⬇</span><span>下载学习台</span></a>
+    </div>
+
+    <div class="dlcard rv">
+      <div class="ico">🎮</div>
+      <h3>HKC 遥控器</h3>
+      <div class="sz">Windows 安装包 · 196 MB</div>
+      <p>专门远程连这台电脑上的学习台：高清视频画面、鼠标键盘直控、传文件、锁屏、管程序、电源控制，自动扫描局域网。</p>
+      <a class="btn p" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.0.0/HKC-Remote-Setup-v1.0.0.exe" download><span>⬇</span><span>下载遥控器</span></a>
+    </div>
+
+    <div class="dlcard rv">
+      <div class="ico">📱</div>
+      <h3>手机版</h3>
+      <div class="sz">不用装包 · 浏览器打开</div>
+      <p>手机浏览器输入电脑的局域网地址就能用：一个是学习台手机版，一个是遥控电脑。加到桌面后跟 App 一样全屏打开。</p>
+      <a class="btn s" href="#phone"><span>→</span><span>手机怎么用（3 步）</span></a>
+    </div>
+  </div>
+
+  <div class="meta" style="margin-top:20px">
+    <span><i>✓</i> 两个包分开装</span>
+    <span><i>✓</i> 不捆绑任何东西</span>
+    <span><i>✓</i> 不想用就单独卸</span>
+    <span>Windows 10 / 11 64 位</span>
+  </div>
+</header>
+
+<section class="wrap">
+  <h2 class="rv">两个程序各管什么</h2>
+  <p class="lead rv">装哪个都行。学习台可以在没有遥控器的电脑上单独用；遥控器必须连着装着学习台的那台电脑才有画面。</p>
+  <div class="cards">
+    <div class="card rv">
+      <div class="ico">📚</div>
+      <h3>HKC 学习台（主程序）</h3>
+      <div class="tagline">单独安装 · 196 MB · 桌面图标「HKC 学习台」</div>
+      <ul>
+        <li>每日打卡、口算练习、背单词、古诗默写</li>
+        <li>错题本自动收错题，能随机重练</li>
+        <li>编程闯关、番茄钟专注、成就与档案排行榜</li>
+        <li>年级设置：换年级自动调口算难度、古诗和单词范围</li>
+        <li>家长中心：家长密码、使用时间限制、限制程序、防重装重置</li>
+        <li>内置遥控服务，手机/遥控器连的就是它</li>
+      </ul>
+      <a class="btn p" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.0.0/HKC-Study-Setup-v1.0.0.exe" download><span>⬇</span><span>下载学习台安装包（196 MB）</span></a>
+    </div>
+    <div class="card rv">
+      <div class="ico">🎮</div>
+      <h3>HKC 遥控器（配套程序）</h3>
+      <div class="tagline">单独安装 · 196 MB · 桌面图标「HKC 遥控器」</div>
+      <ul>
+        <li>高清视频通道：1080p、最高 60 帧、硬件编码，不再是卡顿的截图</li>
+        <li>画面里点一下就点鼠标，勾上键盘接管直接打键盘</li>
+        <li>自动扫描局域网找电脑，不用记 IP；也能直接填地址</li>
+        <li>传文件：浏览、下载、上传</li>
+        <li>锁屏 / 解锁 / 发提示 / 结束程序 / 禁止程序</li>
+        <li>电源：睡眠、关机、重启、取消</li>
+      </ul>
+      <a class="btn p" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.0.0/HKC-Remote-Setup-v1.0.0.exe" download><span>⬇</span><span>下载遥控器安装包（196 MB）</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="shots" class="wrap">
+  <h2 class="rv">长什么样</h2>
+  <p class="lead rv">都是真实运行时的截图，第一张就是双击安装包会看到的界面（两个包是同样的界面，只是装的东西不同）。</p>
+  <div class="shots">
+    <div class="shot rv"><img src="img/installer.png" alt="安装程序界面"><div class="cap"><b>安装程序</b> · 只装一个程序、选位置、实时进度条</div></div>
+    <div class="shot rv"><img src="img/study.png" alt="学习台界面"><div class="cap"><b>学习台</b> · 每日打卡、目标进度、30 天热力图</div></div>
+    <div class="shot rv"><img src="img/remote.png" alt="遥控器界面"><div class="cap"><b>遥控器</b> · 高清画面 + 设备信息 + 文件/程序/电源</div></div>
+    <div class="shot rv"><img src="img/mobile.png" alt="手机遥控界面"><div class="cap"><b>手机遥控</b> · 浏览器打开就能用，触摸板当鼠标</div></div>
+  </div>
+</section>
+
+<section id="phone" class="wrap">
+  <h2 class="rv">手机版怎么用</h2>
+  <p class="lead rv">手机不用装安装包。先让手机和电脑连同一个 Wi-Fi，然后在手机浏览器里输入下面任意一个地址（端口都是 8765）。</p>
+  <div class="addr rv">
+    <div><span>手机端首页</span>http://192.168.10.6:8765/</div>
+    <div><span>学习台手机版</span>http://192.168.10.6:8765/s</div>
+    <div><span>遥控这台电脑</span>http://192.168.10.6:8765/m</div>
+  </div>
+  <p class="lead rv" style="margin-top:16px">电脑换了 IP 或者换了 Wi-Fi，地址里的 <code>192.168.10.6</code> 要换成新的：打开学习台 →「家长中心 → 遥控」，那里会直接显示当前可用的四个地址，手机上照着输就行。遥控密码默认 <code>hkc1234</code>。</p>
+
+  <div class="steps" style="margin-top:8px">
+    <div class="step rv"><div class="n">1</div><h4>手机连同一个 Wi-Fi</h4><p>必须和电脑在同一个路由器下，用流量的手机连不上局域网地址。</p></div>
+    <div class="step rv"><div class="n">2</div><h4>浏览器输入地址</h4><p>华为/荣耀浏览器容易把地址当搜索词，打不开就换 Chrome、Edge 或夸克，地址前面要带 <code>http://</code>。</p></div>
+    <div class="step rv"><div class="n">3</div><h4>添加到桌面</h4><p>打开页面 → 点浏览器右上角「…」→「添加到主屏幕」。之后点桌面图标就全屏打开，跟装的 App 一样。</p></div>
+  </div>
+</section>
+
+<section id="how" class="wrap">
+  <h2 class="rv">三步装好（电脑端）</h2>
+  <p class="lead rv">不需要解压、不需要装运行库、不需要管理员权限。</p>
+  <div class="steps">
+    <div class="step rv"><div class="n">1</div><h4>先下载学习台</h4><p>得到 <code>https://github.com/haojiaxian/HKC-Study/releases/download/v1.0.0/HKC-Study-Setup-v1.0.0.exe</code>，196 MB。遥控器包可以等会儿再下。</p></div>
+    <div class="step rv"><div class="n">2</div><h4>双击安装，一次只装一个</h4><p>选安装位置（默认 <code>%LOCALAPPDATA%\Programs\HKC 学习台</code>），点「立即安装」，进度条走完就好。</p></div>
+    <div class="step rv"><div class="n">3</div><h4>要远程就再装遥控器</h4><p>下载 <code>https://github.com/haojiaxian/HKC-Study/releases/download/v1.0.0/HKC-Remote-Setup-v1.0.0.exe</code> 双击装一遍，桌面出现「HKC 遥控器」。卸载时两个可以在「设置 → 应用」里分别卸。</p></div>
+  </div>
+</section>
+
+<section id="faq" class="wrap">
+  <h2 class="rv">常见问题</h2>
+  <p class="lead rv">都是实际踩过的坑，先看这里。</p>
+  <div class="faq">
+    <details class="rv"><summary>为什么分成两个安装包？</summary><p>这样你只想要学习台就只装学习台，不占多余空间；遥控器以后要重新装、单独卸都不会碰到学习台。两个包都装好之后，功能跟以前合成一个包的时候完全一样。</p></details>
+    <details class="rv"><summary>安装包里有捆绑软件吗？</summary><p>没有。每个包里只有对应程序自己的文件和一个卸载程序，不装浏览器插件、不改主页、不装其他软件、不动你原本的学习记录。</p></details>
+    <details class="rv"><summary>两个都装完占多少空间？</summary><p>各约 358 MB，加起来 716 MB 左右。安装时还会临时多占一些，装完自动清掉，建议 C 盘留 2 GB。</p></details>
+    <details class="rv"><summary>监控画面为什么之前很卡？现在能到多少帧？</summary><p>老版本是靠一张张截图拼出来的画面（每张要重新截屏一次），最高也就 6～8 帧，所以卡。现在换成真正的视频流（WebRTC 硬件编码）：实测电脑端发送 55～60 帧、1080p，画面里拖动鼠标跟手，手机上点「高清 1080p」就能用；网络慢时可以切「流畅 720p」。</p></details>
+    <details class="rv"><summary>能不能看 4K？</summary><p>能设成 4K，但前提是这台电脑的屏幕本身是 4K ——现在的屏幕是 1920×1080，抓屏最多只能抓到 1080p，放大到 4K 只会变糊。等你换了 4K 显示器，画面会直接跟着变成 4K。</p></details>
+    <details class="rv"><summary>家长密码忘了怎么办？</summary><p>家长密码存在你自己的电脑里（<code>%APPDATA%\HKC学习台\parent.json</code>），忘了就删这个文件，重新设置一个。</p></details>
+    <details class="rv"><summary>手机上打不开遥控地址？</summary><p>手机和电脑要连同一个 Wi-Fi，地址必须带 <code>http://</code> 一起输入。华为/荣耀浏览器会把局域网地址当搜索词，换 Chrome、Edge 或夸克；还不行就去电脑的「家长中心」点「手机打不开？点这里放行防火墙」。</p></details>
+    <details class="rv"><summary>遥控器能在外网用吗？</summary><p>目前是局域网（同一个 Wi-Fi 里）。出门在外要连家里电脑需要做内网穿透或路由器端口映射，安全上也要更小心，所以默认没开。</p></details>
+    <details class="rv"><summary>能不能真的让孩子一点漏洞都没有？</summary><p>家长中心能挡住绝大多数情况：使用时间限制、限制程序、防重装/重置。但技术上做不到绝对——安全模式、PE 启动盘、BIOS 都能绕过任何软件。真要彻底管住，最好再给孩子单独开一个标准用户账户。</p></details>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="cta rv">
+    <h2>想装哪个就装哪个</h2>
+    <p>学习台 196 MB · 遥控器 196 MB · 手机版免安装 · Windows 10/11 64 位</p>
+    <div class="row">
+      <a class="btn p lg" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.0.0/HKC-Study-Setup-v1.0.0.exe" download><span>⬇</span><span>下载学习台</span></a>
+      <a class="btn s lg" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.0.0/HKC-Remote-Setup-v1.0.0.exe" download><span>⬇</span><span>下载遥控器</span></a>
+      <a class="btn s lg" href="#phone"><span>📱</span><span>手机版怎么用</span></a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  HKC 学习台 · 自己做的小工具，给小学生用<br>
+  安装包：https://github.com/haojiaxian/HKC-Study/releases/download/v1.0.0/HKC-Study-Setup-v1.0.0.exe / https://github.com/haojiaxian/HKC-Study/releases/download/v1.0.0/HKC-Remote-Setup-v1.0.0.exe（各 196 MB）· 卸载：设置 → 应用 → 分别卸载
+</footer>
+
+<script>
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.rv').forEach(function (el, i) {
+    el.style.transitionDelay = (i % 4) * 60 + 'ms';
+    io.observe(el);
+  });
+
+  document.querySelectorAll('a[download]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var old = a.innerHTML;
+      a.innerHTML = '<span>⏳</span><span>正在开始下载…</span>';
+      setTimeout(function () { a.innerHTML = old; }, 2600);
+    });
+  });
+</script>
+</body>
+</html>
+

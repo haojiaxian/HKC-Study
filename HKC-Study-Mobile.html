@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0a1c">
+<title>HKC 学习台</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{
+  font-family:"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  background:#0d0a1c;color:#eaeaf5;overflow:hidden;
+  background-image:radial-gradient(900px 600px at 12% -8%,rgba(168,85,247,.28),transparent 60%),
+                   radial-gradient(900px 700px at 96% 8%,rgba(59,130,246,.24),transparent 62%);
+}
+:root{--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.09);--sub:#9aa0c4;--p1:#a855f7;--p2:#3b82f6;--ok:#34d399;--no:#f87171}
+.app{display:flex;height:100vh;height:100dvh}
+
+/* ---------- 侧栏 ---------- */
+.nav{width:212px;flex:0 0 212px;padding:22px 14px;display:flex;flex-direction:column;gap:6px;border-right:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 10px 18px}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--p1),var(--p2));display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;box-shadow:0 6px 18px rgba(124,58,237,.45)}
+.brand b{font-size:15px;letter-spacing:.5px}
+.brand span{display:block;font-size:10px;color:var(--sub);letter-spacing:2px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border:0;border-radius:12px;background:transparent;color:#b9bdd8;font-size:14px;cursor:pointer;font-family:inherit;transition:.15s}
+.nav button i{font-style:normal;font-size:16px;width:20px;text-align:center}
+.nav button.on{background:linear-gradient(135deg,rgba(168,85,247,.28),rgba(59,130,246,.24));color:#fff;box-shadow:inset 0 0 0 1px rgba(168,85,247,.42)}
+.nav button:hover:not(.on){background:rgba(255,255,255,.05);color:#e6e8f7}
+.points-mini{margin-top:auto;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:12px;color:var(--sub)}
+.points-mini b{display:block;font-size:20px;color:#fff;margin-bottom:2px;background:linear-gradient(90deg,#c084fc,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- 主体 ---------- */
+main{flex:1;overflow-y:auto;padding:26px 30px 40px;scroll-behavior:smooth}
+.wrap{max-width:940px;margin:0 auto}
+.page{display:none;animation:fade .22s ease}
+.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--sub);font-size:13px;margin:0 0 20px}
+h2{font-size:15px;margin:26px 0 12px;display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:4px;height:14px;border-radius:2px;background:linear-gradient(var(--p1),var(--p2))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.stat .k{font-size:12px;color:var(--sub);margin-bottom:8px}
+.stat .v{font-size:24px;font-weight:700}
+.stat .v small{font-size:12px;font-weight:400;color:var(--sub);margin-left:3px}
+
+.btn{border:0;border-radius:12px;padding:11px 18px;font-size:14px;font-family:inherit;cursor:pointer;background:rgba(255,255,255,.08);color:#e8e9f6;transition:.15s}
+.btn:hover{background:rgba(255,255,255,.14)}
+.btn.main{background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;box-shadow:0 8px 22px rgba(109,68,231,.4)}
+.btn.main:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:#b9bdd8}
+.btn.sm{padding:7px 12px;font-size:12px;border-radius:10px}
+.btn.big{padding:15px 26px;font-size:16px;border-radius:14px}
+
+.checkin{display:flex;align-items:center;gap:18px;padding:20px;border-radius:18px;background:linear-gradient(120deg,rgba(168,85,247,.20),rgba(59,130,246,.16));border:1px solid rgba(168,85,247,.3)}
+.checkin .ring{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:rgba(0,0,0,.28);border:2px solid rgba(192,132,252,.5);flex:0 0 62px}
+.checkin h3{margin:0 0 4px;font-size:17px}
+.checkin p{margin:0;font-size:12.5px;color:#c3c7e2}
+
+.quick{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.quick button{padding:18px 10px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:#e9eaf7;cursor:pointer;font-family:inherit;font-size:13px;transition:.15s}
+.quick button:hover{border-color:rgba(168,85,247,.5);background:rgba(168,85,247,.12);transform:translateY(-2px)}
+.quick button b{display:block;font-size:24px;margin-bottom:8px}
+
+.bars{display:flex;align-items:flex-end;gap:10px;height:120px;padding:0 4px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bar .b{width:100%;max-width:44px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#a855f7,#3b82f6);min-height:4px;transition:.4s}
+.bar .t{font-size:10.5px;color:var(--sub)}
+.bar .n{font-size:10.5px;color:#cfd3ea}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:transparent;color:#b9bdd8;font-size:13px;cursor:pointer;font-family:inherit}
+.chip.on{background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;border-color:transparent}
+
+.todo{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.035);margin-bottom:8px}
+.todo .box{width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(255,255,255,.28);flex:0 0 20px;cursor:pointer;display:grid;place-items:center;font-size:12px;color:#fff}
+.todo.done .box{background:linear-gradient(135deg,var(--p1),var(--p2));border-color:transparent}
+.todo .txt{flex:1;font-size:14px}
+.todo.done .txt{text-decoration:line-through;color:#71769b}
+.todo .del{background:none;border:0;color:#6c719a;cursor:pointer;font-size:15px;padding:2px 4px}
+.todo .del:hover{color:var(--no)}
+.row{display:flex;gap:10px}
+input[type=text],input[type=number]{flex:1;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:#fff;font-size:14px;font-family:inherit;outline:none;min-width:0}
+input:focus{border-color:rgba(168,85,247,.65)}
+
+.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.ach .a{padding:12px 8px;border-radius:14px;text-align:center;background:rgba(255,255,255,.03);border:1px solid var(--line);opacity:.42}
+.ach .a.got{opacity:1;background:linear-gradient(140deg,rgba(168,85,247,.2),rgba(59,130,246,.16));border-color:rgba(168,85,247,.42)}
+.ach .a .i{font-size:22px;margin-bottom:6px}
+.ach .a .n{font-size:11.5px;line-height:1.3}
+
+/* 练习 */
+.qbox{padding:24px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-align:center}
+.qtext{font-size:36px;font-weight:700;letter-spacing:1px;margin:8px 0 22px}
+.qtext small{font-size:14px;color:var(--sub);display:block;margin-top:10px;font-weight:400;letter-spacing:0}
+.ansline{display:flex;gap:10px;max-width:380px;margin:0 auto}
+.ansline input{text-align:center;font-size:20px;padding:12px}
+.fb{margin-top:14px;font-size:14px;min-height:20px}
+.fb.ok{color:var(--ok)}
+.fb.no{color:var(--no)}
+.progress{height:5px;border-radius:3px;background:rgba(255,255,255,.09);overflow:hidden;margin-bottom:18px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--p1),var(--p2));transition:.3s}
+
+.flash{perspective:1000px;height:210px;margin-bottom:16px}
+.flash .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.flash .inner.flip{transform:rotateY(180deg)}
+.flash .f{position:absolute;inset:0;border-radius:18px;display:grid;place-items:center;backface-visibility:hidden;border:1px solid var(--line);text-align:center;padding:16px}
+.flash .front{background:linear-gradient(140deg,rgba(168,85,247,.22),rgba(59,130,246,.18))}
+.flash .back{background:linear-gradient(140deg,rgba(59,130,246,.22),rgba(168,85,247,.18));transform:rotateY(180deg)}
+.flash .w{font-size:40px;font-weight:700;letter-spacing:1px}
+.flash .c{font-size:26px;font-weight:600}
+.flash .hint{font-size:12px;color:#c3c7e2;margin-top:10px}
+
+.opt{display:block;width:100%;text-align:left;padding:13px 16px;margin-bottom:9px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#dfe2f2;font-size:14px;cursor:pointer;font-family:inherit;transition:.15s}
+.opt:hover{border-color:rgba(168,85,247,.5)}
+.opt.right{border-color:var(--ok);background:rgba(52,211,153,.16)}
+.opt.wrong{border-color:var(--no);background:rgba(248,113,113,.16)}
+.explain{font-size:12.5px;color:#b6bad8;margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04);display:none}
+
+/* 错题 */
+.wrong{padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:10px}
+.wrong .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.wrong .tag{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(168,85,247,.2);color:#d8b4fe}
+.wrong .q{font-size:15px;margin-bottom:8px;line-height:1.5}
+.wrong .meta{font-size:12px;color:#9690c0}
+.wrong .meta b{color:var(--no);font-weight:600}
+.wrong .meta i{color:var(--ok);font-style:normal;font-weight:600}
+.wrong .acts{display:flex;gap:8px;margin-top:10px}
+.empty{text-align:center;color:var(--sub);font-size:13px;padding:36px 0}
+
+/* 专注 */
+.pomo{text-align:center;padding:22px 0 6px}
+.ringwrap{position:relative;width:236px;height:236px;margin:0 auto 18px}
+.ringwrap svg{transform:rotate(-90deg)}
+.ringwrap .time{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;font-weight:700;font-variant-numeric:tabular-nums}
+.ringwrap .time small{display:block;font-size:12px;color:var(--sub);font-weight:400;margin-top:6px;letter-spacing:1px}
+
+/* 排行 */
+.rank{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:13px;background:rgba(255,255,255,.035);margin-bottom:8px}
+.rank .no{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:700;background:rgba(255,255,255,.08)}
+.rank.me{background:linear-gradient(120deg,rgba(168,85,247,.22),rgba(59,130,246,.16));border:1px solid rgba(168,85,247,.35)}
+.rank .no.g1{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#3a2500}
+.rank .no.g2{background:linear-gradient(135deg,#e5e7eb,#9ca3af);color:#2a2a2a}
+.rank .no.g3{background:linear-gradient(135deg,#fdba74,#c2703a);color:#3a1e00}
+.rank .nm{flex:1;font-size:14px}
+.rank .pt{font-size:14px;font-weight:700;color:#c4b5fd}
+
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);padding:12px 20px;border-radius:12px;background:rgba(24,20,46,.96);border:1px solid rgba(168,85,247,.5);font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.mask{position:fixed;inset:0;background:rgba(6,4,16,.78);backdrop-filter:blur(6px);display:none;place-items:center;z-index:80;padding:20px}
+.mask.on{display:grid}
+.modal{width:100%;max-width:440px;background:#161229;border:1px solid var(--line);border-radius:20px;padding:22px}
+.modal h3{margin:0 0 14px;font-size:17px}
+
+.goalbar{height:9px;border-radius:5px;background:rgba(255,255,255,.09);overflow:hidden}
+.goalbar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--p1),var(--p2));transition:.4s}
+.heat{display:grid;grid-template-columns:repeat(15,1fr);gap:5px}
+.heat i{aspect-ratio:1;border-radius:4px;background:rgba(255,255,255,.06)}
+.heat i.l1{background:rgba(168,85,247,.28)}
+.heat i.l2{background:rgba(168,85,247,.5)}
+.heat i.l3{background:rgba(147,90,250,.78)}
+.heat i.l4{background:linear-gradient(135deg,var(--p1),var(--p2))}
+.mini4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mini4 .m{padding:13px 8px;border-radius:13px;background:rgba(255,255,255,.045);border:1px solid var(--line);text-align:center}
+.mini4 .m b{display:block;font-size:18px;margin-bottom:4px}
+.mini4 .m span{font-size:11px;color:var(--sub)}
+.poemtag{font-size:12px;color:var(--sub);letter-spacing:1px;margin-bottom:6px}
+
+@media(max-width:820px){
+  .app{flex-direction:column-reverse}
+  .nav{width:100%;flex:0 0 auto;flex-direction:row;padding:8px 6px calc(8px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);background:rgba(13,10,28,.94);backdrop-filter:blur(14px);gap:2px}
+  .brand,.points-mini{display:none}
+  .nav button{flex:1;flex-direction:column;gap:4px;padding:8px 2px;font-size:10.5px;border-radius:10px;justify-content:center}
+  .nav button i{font-size:19px;width:auto}
+  main{padding:16px 14px 22px}
+  h1{font-size:19px}
+  .grid3{grid-template-columns:repeat(3,1fr);gap:8px}
+  .stat{padding:12px 10px}
+  .stat .v{font-size:19px}
+  .stat .k{font-size:11px;margin-bottom:6px}
+  .quick{grid-template-columns:1fr 1fr}
+  .quick button:nth-child(5){grid-column:span 2}
+  .qtext{font-size:30px}
+  .ringwrap{width:196px;height:196px}
+  .ringwrap svg{width:196px;height:196px}
+  .ringwrap .time{font-size:36px}
+  .toast{bottom:80px}
+  .mini4{grid-template-columns:1fr 1fr}
+  .heat{grid-template-columns:repeat(10,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="nav">
+    <div class="brand">
+      <div class="logo">HKC</div>
+      <div><b>学习台</b><span>STUDY</span></div>
+    </div>
+    <button data-page="today" class="on"><i>🏠</i>今日</button>
+    <button data-page="practice"><i>✏️</i>练习</button>
+    <button data-page="wrong"><i>📕</i>错题本</button>
+    <button data-page="focus"><i>🍅</i>专注</button>
+    <button data-page="me"><i>👤</i>我的</button>
+    <button data-page="parent"><i>🛡️</i>家长</button>
+    <div class="points-mini"><b id="miniPoints">0</b>累计积分 · <span id="miniName">我</span></div>
+  </nav>
+
+  <main id="main">
+  <div class="wrap">
+
+    <!-- 今日 -->
+    <section class="page on" id="page-today">
+      <h1 id="greet">你好</h1>
+      <p class="sub" id="todayDate"></p>
+
+      <div class="checkin">
+        <div class="ring" id="ringIcon">🔥</div>
+        <div style="flex:1">
+          <h3 id="checkinTitle">今天还没打卡</h3>
+          <p id="checkinSub">每天打卡 +10 积分，连续打卡解锁成就</p>
+        </div>
+        <button class="btn main" id="checkinBtn">打卡</button>
+      </div>
+
+      <div class="grid3" style="margin-top:14px">
+        <div class="stat"><div class="k">今日学习</div><div class="v" id="sToday">0<small>分钟</small></div></div>
+        <div class="stat"><div class="k">答对题数</div><div class="v" id="sRight">0<small>题</small></div></div>
+        <div class="stat"><div class="k">连续打卡</div><div class="v" id="sStreak">0<small>天</small></div></div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px">
+          <span>今日目标</span>
+          <span id="goalText" style="color:var(--sub);font-size:12.5px">0 / 30 分钟</span>
+        </div>
+        <div class="goalbar" style="margin-bottom:10px"><i id="goalBar" style="width:0%"></i></div>
+        <div style="font-size:12.5px;color:var(--sub)" id="goalTip">开始学，把进度条填满</div>
+      </div>
+
+      <h2>开始学</h2>
+      <div class="quick">
+        <button data-go="math"><b>➕</b>口算练习</button>
+        <button data-go="word"><b>🔤</b>背单词</button>
+        <button data-go="poem"><b>📜</b>古诗默写</button>
+        <button data-go="code"><b>💻</b>编程闯关</button>
+        <button data-go="focus"><b>🍅</b>番茄钟</button>
+      </div>
+
+      <h2>今日待办</h2>
+      <div class="card">
+        <div class="row" style="margin-bottom:12px">
+          <input type="text" id="todoInput" placeholder="今天要完成什么？回车添加" maxlength="40">
+          <button class="btn main" id="todoAdd">添加</button>
+        </div>
+        <div id="todoList"></div>
+      </div>
+
+      <h2>近 7 天学习时长</h2>
+      <div class="card"><div class="bars" id="bars7"></div></div>
+
+      <h2>成就墙 <span style="font-size:12px;color:var(--sub);font-weight:400" id="achCount"></span></h2>
+      <div class="ach" id="achWall"></div>
+    </section>
+
+    <!-- 练习 -->
+    <section class="page" id="page-practice">
+      <h1>练习</h1>
+      <p class="sub">口算 · 英语单词 · 古诗默写 · 编程闯关，错题会自动进错题本</p>
+      <div class="chips" id="practiceTabs">
+        <button class="chip on" data-tab="math">口算</button>
+        <button class="chip" data-tab="word">英语单词</button>
+        <button class="chip" data-tab="poem">古诗默写</button>
+        <button class="chip" data-tab="code">编程闯关</button>
+      </div>
+
+      <div id="pane-math">
+        <div id="mathSetup">
+          <div class="card">
+            <div style="font-size:13px;color:var(--sub);margin-bottom:10px">选择难度，每次 10 道题</div>
+            <div class="chips" id="diffChips" style="margin-bottom:16px">
+              <button class="chip on" data-diff="easy">简单 · 20 以内加减</button>
+              <button class="chip" data-diff="normal">普通 · 两位数 + 乘法口诀</button>
+              <button class="chip" data-diff="hard">困难 · 三位数 + 除法</button>
+            </div>
+            <button class="btn main big" id="mathStart">开始练习</button>
+          </div>
+        </div>
+        <div id="mathRun" style="display:none">
+          <div class="progress"><i id="mathBar" style="width:0%"></i></div>
+          <div class="qbox">
+            <div style="font-size:12px;color:var(--sub)" id="mathIdx">第 1 / 10 题</div>
+            <div class="qtext" id="mathQ">1 + 1 = ?</div>
+            <div class="ansline">
+              <input type="number" id="mathInput" inputmode="decimal" placeholder="答案">
+              <button class="btn main" id="mathSubmit">提交</button>
+            </div>
+            <div class="fb" id="mathFb"></div>
+          </div>
+        </div>
+        <div id="mathDone" style="display:none">
+          <div class="card" style="text-align:center;padding:30px">
+            <div style="font-size:44px" id="mdIcon">🎉</div>
+            <h3 style="margin:10px 0 6px;font-size:20px" id="mdTitle">练习完成</h3>
+            <p style="color:var(--sub);font-size:14px;margin:0 0 20px" id="mdSub"></p>
+            <button class="btn main" id="mathAgain">再来一轮</button>
+            <button class="btn ghost" id="mathBack">换个科目</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pane-word" style="display:none">
+        <div class="card" style="margin-bottom:16px">
+          <div style="font-size:13px;color:var(--sub);margin-bottom:10px">选择模式</div>
+          <div class="chips">
+            <button class="chip on" data-wmode="card">记忆卡片</button>
+            <button class="chip" data-wmode="test">拼写测试</button>
+          </div>
+          <div id="wordCardArea"></div>
+          <div id="wordTestArea" style="display:none">
+            <button class="btn main big" id="wordTestStart">开始 10 题拼写测试</button>
+          </div>
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">
+            <div style="font-size:13px;color:var(--sub);margin-bottom:8px">我的单词本（自己加的单词也会出现在卡片和测试里）</div>
+            <div class="row" style="margin-bottom:8px">
+              <input type="text" id="nwEn" placeholder="英文" autocapitalize="off" spellcheck="false" style="flex:1.1">
+              <input type="text" id="nwCn" placeholder="中文">
+              <button class="btn main" id="nwAdd">加入</button>
+            </div>
+            <div id="nwList" style="font-size:12.5px;color:var(--sub);line-height:1.9"></div>
+          </div>
+        </div>
+        <div id="wordTestBox" style="display:none">
+          <div class="progress"><i id="wordBar" style="width:0%"></i></div>
+          <div class="qbox">
+            <div style="font-size:12px;color:var(--sub)" id="wordIdx">第 1 / 10 题</div>
+            <div class="qtext" id="wordQ" style="font-size:30px">苹果</div>
+            <div style="font-size:12px;color:var(--sub);margin-top:-12px;margin-bottom:16px" id="wordHint">提示：a _ _ _ _</div>
+            <div class="ansline">
+              <input type="text" id="wordInput" placeholder="写出英文" autocapitalize="off" autocorrect="off" spellcheck="false">
+              <button class="btn main" id="wordSubmit">提交</button>
+            </div>
+            <div class="fb" id="wordFb"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="pane-poem" style="display:none">
+        <div id="poemSetup">
+          <div class="card">
+            <div style="font-size:13px;color:var(--sub);margin-bottom:12px">10 首必背古诗，每次 10 题：补下句 + 选作者</div>
+            <button class="btn main big" id="poemStart">开始默写</button>
+          </div>
+          <div class="card" style="margin-top:12px">
+            <div style="font-size:13px;color:#c3c7e2;margin-bottom:8px">诗词库</div>
+            <div id="poemList" style="font-size:12.5px;color:var(--sub);line-height:1.95"></div>
+          </div>
+        </div>
+        <div id="poemRun" style="display:none">
+          <div class="progress"><i id="poemBar" style="width:0%"></i></div>
+          <div class="qbox">
+            <div class="poemtag" id="poemTag">《静夜思》· 李白</div>
+            <div style="font-size:12px;color:var(--sub)" id="poemIdx">第 1 / 10 题</div>
+            <div class="qtext" id="poemQ" style="font-size:24px">床前明月光，______</div>
+            <div id="poemOptions" style="display:none;max-width:440px;margin:0 auto"></div>
+            <div class="ansline" id="poemAnsLine">
+              <input type="text" id="poemInput" placeholder="补下句">
+              <button class="btn main" id="poemSubmit">提交</button>
+            </div>
+            <div class="fb" id="poemFb"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="pane-code" style="display:none">
+        <div class="card" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px">
+          <div style="font-size:13px;color:#c3c7e2">10 道编程入门题，答对有讲解，答错进错题本</div>
+          <div style="font-size:13px;color:#c4b5fd;white-space:nowrap" id="codeScore">0 / 10</div>
+        </div>
+        <div id="codeList"></div>
+      </div>
+    </section>
+
+    <!-- 错题本 -->
+    <section class="page" id="page-wrong">
+      <h1>错题本</h1>
+      <p class="sub">做错的题自动收进来，订正正确 +3 积分</p>
+      <div class="row" style="margin-bottom:12px;align-items:center;flex-wrap:wrap">
+        <button class="btn main sm" id="retrainBtn">随机重练 10 题</button>
+        <span style="font-size:12px;color:var(--sub)" id="wrongStat"></span>
+      </div>
+      <div class="chips" id="wrongFilter">
+        <button class="chip on" data-f="all">全部</button>
+        <button class="chip" data-f="数学">数学</button>
+        <button class="chip" data-f="英语">英语</button>
+        <button class="chip" data-f="语文">语文</button>
+        <button class="chip" data-f="编程">编程</button>
+      </div>
+      <div id="wrongList"></div>
+    </section>
+
+    <!-- 专注 -->
+    <section class="page" id="page-focus">
+      <h1>专注</h1>
+      <p class="sub">番茄钟：专注完成后自动记入学习时长</p>
+      <div class="chips" id="pomoModes">
+        <button class="chip on" data-min="25">25 分钟</button>
+        <button class="chip" data-min="15">15 分钟</button>
+        <button class="chip" data-min="45">45 分钟</button>
+        <button class="chip" data-min="5">5 分钟休息</button>
+      </div>
+      <div class="pomo">
+        <div class="ringwrap">
+          <svg width="236" height="236"><circle cx="118" cy="118" r="104" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="12"/><circle id="pomoRing" cx="118" cy="118" r="104" fill="none" stroke="url(#g1)" stroke-width="12" stroke-linecap="round" stroke-dasharray="653.45" stroke-dashoffset="0"/><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs></svg>
+          <div class="time"><span id="pomoTime">25:00</span><small id="pomoLabel">专注中 · 准备开始</small></div>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:center">
+          <button class="btn main big" id="pomoStart">开始</button>
+          <button class="btn ghost" id="pomoReset">重置</button>
+        </div>
+      </div>
+      <div class="grid2" style="margin-top:20px">
+        <div class="stat"><div class="k">今日番茄</div><div class="v" id="pomoToday">0<small>个</small></div></div>
+        <div class="stat"><div class="k">累计专注</div><div class="v" id="pomoTotal">0<small>分钟</small></div></div>
+      </div>
+    </section>
+
+    <!-- 我的 -->
+    <section class="page" id="page-me">
+      <h1>我的</h1>
+      <p class="sub">改名、看积分等级、切换学习档案</p>
+
+      <div class="card" style="display:flex;align-items:center;gap:16px">
+        <div class="logo" style="width:52px;height:52px;border-radius:16px;font-size:13px">HKC</div>
+        <div style="flex:1">
+          <div style="font-size:17px;font-weight:600" id="meName">我</div>
+          <div style="font-size:12px;color:var(--sub);margin-top:3px" id="meLevel">青铜学徒 · 0 积分</div>
+        </div>
+        <button class="btn sm ghost" id="renameBtn">改名</button>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <div style="font-size:13px;color:#c3c7e2;margin-bottom:10px">我在读几年级（会按年级调难度和内容）</div>
+        <div class="chips" id="gradeChips" style="margin:0">
+          <button class="chip" data-grade="1">一年级</button>
+          <button class="chip" data-grade="2">二年级</button>
+          <button class="chip" data-grade="3">三年级</button>
+          <button class="chip" data-grade="4">四年级</button>
+          <button class="chip" data-grade="5">五年级</button>
+          <button class="chip" data-grade="6">六年级</button>
+        </div>
+        <div style="font-size:12px;color:var(--sub);margin-top:10px" id="gradeTip"></div>
+      </div>
+
+      <div class="grid3" style="margin-top:14px">
+        <div class="stat"><div class="k">累计积分</div><div class="v" id="mePoints">0</div></div>
+        <div class="stat"><div class="k">总学习</div><div class="v" id="meMinutes">0<small>分钟</small></div></div>
+        <div class="stat"><div class="k">打卡天数</div><div class="v" id="meDays">0<small>天</small></div></div>
+      </div>
+
+      <h2>近 7 天学习时长</h2>
+      <div class="card"><div class="bars" id="bars7b"></div></div>
+
+      <h2>本周报告</h2>
+      <div class="mini4" id="weekReport"></div>
+
+      <h2>近 30 天热力图</h2>
+      <div class="card">
+        <div class="heat" id="heat"></div>
+        <div style="font-size:11.5px;color:var(--sub);margin-top:10px">格子越亮＝那天学得越久，空＝没学</div>
+      </div>
+
+      <h2>排行榜（本机档案）</h2>
+      <div id="rankList"></div>
+      <button class="btn ghost sm" id="addUser" style="margin-top:6px">+ 添加一个档案（家人/同学共用）</button>
+
+      <h2>学习目标</h2>
+      <div class="card">
+        <div class="row" style="flex-wrap:wrap;margin-bottom:12px">
+          <div style="flex:1;min-width:130px">
+            <div style="font-size:12px;color:var(--sub);margin-bottom:6px">每天学多少分钟</div>
+            <input type="number" id="goalMinInput" min="5" max="300" step="5">
+          </div>
+          <div style="flex:1;min-width:130px">
+            <div style="font-size:12px;color:var(--sub);margin-bottom:6px">每天答对多少题</div>
+            <input type="number" id="goalQInput" min="5" max="200" step="5">
+          </div>
+          <button class="btn main" id="goalSave" style="align-self:flex-end">保存</button>
+        </div>
+        <label style="display:flex;align-items:center;gap:10px;font-size:13px;color:#c3c7e2;cursor:pointer">
+          <input type="checkbox" id="eyeToggle" style="width:16px;height:16px;accent-color:#a855f7">
+          每 40 分钟提醒我起来看看远处（护眼）
+        </label>
+      </div>
+
+      <h2>数据</h2>
+      <div class="row" style="flex-wrap:wrap">
+        <button class="btn ghost sm" id="exportBtn">导出学习数据</button>
+        <button class="btn ghost sm" id="importBtn">导入学习数据</button>
+        <button class="btn ghost sm" id="clearBtn" style="color:#f87171">清空本档案</button>
+      </div>
+      <input type="file" id="importFile" accept=".json,application/json" style="display:none">
+      <p class="sub" style="margin-top:16px;font-size:11.5px">数据保存在本机（浏览器本地存储），不上传任何服务器。</p>
+    </section>
+
+    <!-- 家长中心 -->
+    <section class="page" id="page-parent">
+      <h1>家长中心</h1>
+      <p class="sub">使用时间 · 程序管控 · 系统保护 · 手机遥控</p>
+
+      <div class="card" id="parentWeb" style="display:none">
+        <div style="font-size:13px;color:#c3c7e2;line-height:1.9">家长中心只在电脑版（HKC学习台.exe）里能用，网页版管不了系统。<br>请打开桌面的「HKC学习台」进入这一页。</div>
+      </div>
+
+      <div class="card" id="parentGate" style="display:none">
+        <div style="font-size:13px;color:var(--sub);margin-bottom:10px" id="gateTip">输入家长密码</div>
+        <div class="row">
+          <input type="password" id="gatePw" placeholder="家长密码">
+          <button class="btn main" id="gateBtn">进入</button>
+        </div>
+      </div>
+
+      <div id="parentBody" style="display:none">
+
+        <h2>家长密码</h2>
+        <div class="card">
+          <div class="row" style="flex-wrap:wrap">
+            <input type="password" id="newPw" placeholder="设置新密码（至少 4 位）">
+            <input type="password" id="newPw2" placeholder="再输一次">
+            <button class="btn main" id="pwSave">保存密码</button>
+          </div>
+          <div style="font-size:12px;color:var(--sub);margin-top:10px;line-height:1.8">
+            这个密码用来：进入家长中心、时间到了之后解锁电脑、手机登录遥控。<br>
+            忘了密码可以删除 %APPDATA%\HKC学习台\parent.json 重置（等于所有限制都关掉）。
+          </div>
+        </div>
+
+        <h2>使用时间</h2>
+        <div class="card">
+          <label style="display:flex;align-items:center;gap:10px;font-size:13px;color:#c3c7e2;cursor:pointer;margin-bottom:12px">
+            <input type="checkbox" id="limOn" style="width:16px;height:16px;accent-color:#a855f7"> 启用使用时间限制
+          </label>
+          <div class="chips" id="dayChips" style="margin-bottom:12px">
+            <button class="chip" data-day="1">一</button>
+            <button class="chip" data-day="2">二</button>
+            <button class="chip" data-day="3">三</button>
+            <button class="chip" data-day="4">四</button>
+            <button class="chip" data-day="5">五</button>
+            <button class="chip" data-day="6">六</button>
+            <button class="chip" data-day="0">日</button>
+          </div>
+          <div class="row" style="flex-wrap:wrap;align-items:flex-end">
+            <div style="flex:1;min-width:120px">
+              <div style="font-size:12px;color:var(--sub);margin-bottom:6px">每天几点开始能玩</div>
+              <input type="time" id="limStart">
+            </div>
+            <div style="flex:1;min-width:120px">
+              <div style="font-size:12px;color:var(--sub);margin-bottom:6px">几点必须停</div>
+              <input type="time" id="limEnd">
+            </div>
+            <div style="flex:1;min-width:120px">
+              <div style="font-size:12px;color:var(--sub);margin-bottom:6px">每天最多几分钟</div>
+              <input type="number" id="limMin" min="30" max="600" step="10">
+            </div>
+            <button class="btn main" id="limSave">保存</button>
+          </div>
+          <div style="font-size:12px;color:var(--sub);margin-top:10px;line-height:1.8">
+            时间一到会弹出全屏遮罩，输入家长密码才能继续用。注意：只在学习台运行时生效，所以建议把「开机自启」打开。
+          </div>
+        </div>
+
+        <h2>限制程序</h2>
+        <div class="card">
+          <div class="row" style="margin-bottom:10px">
+            <input type="text" id="appName" placeholder="程序名，例如 game.exe">
+            <button class="btn main" id="appAdd">禁止启动</button>
+          </div>
+          <div id="appList" style="font-size:13px;color:var(--sub)"></div>
+          <button class="btn ghost sm" id="appRefresh" style="margin-top:10px">看看现在有哪些程序在跑</button>
+          <div id="procBox" style="margin-top:10px"></div>
+        </div>
+
+        <h2>防止重装 / 重置</h2>
+        <div class="card">
+          <div style="font-size:12.5px;color:#c3c7e2;line-height:1.9;margin-bottom:10px">
+            关闭「重置此电脑」和恢复环境、关掉系统还原（会弹一次管理员 UAC 窗口，点「是」）。
+          </div>
+          <div class="row">
+            <button class="btn main sm" id="protectOn">开启保护</button>
+            <button class="btn ghost sm" id="protectOff">恢复原状</button>
+          </div>
+        </div>
+
+        <h2>手机遥控</h2>
+        <div class="card">
+          <label style="display:flex;align-items:center;gap:10px;font-size:13px;color:#c3c7e2;cursor:pointer;margin-bottom:12px">
+            <input type="checkbox" id="remOn" style="width:16px;height:16px;accent-color:#a855f7"> 开启遥控服务（电脑要开着）
+          </label>
+          <div id="remUrls" style="font-size:13px;line-height:1.9;word-break:break-all;color:#c4b5fd"></div>
+          <button class="btn ghost sm" id="fwBtn" style="margin-top:10px">手机打不开？点这里放行防火墙</button>
+          <div id="fwTip" style="font-size:12px;color:var(--sub);margin-top:8px;line-height:1.8"></div>
+          <div class="row" style="margin-top:10px;align-items:center;flex-wrap:wrap">
+            <span style="font-size:13px;color:var(--sub)">遥控密码：<b id="remPass" style="color:#fff">—</b></span>
+            <button class="btn ghost sm" id="remPassNew">换一个密码</button>
+          </div>
+          <div style="font-size:12px;color:var(--sub);margin-top:10px;line-height:1.8">
+            手机连同一个 Wi-Fi，浏览器打开上面的地址就能：<b>看实时画面</b>、<b>用手机当鼠标键盘操控电脑</b>、
+            锁屏、发提示、传文件、结束程序。<br>
+            只开在局域网上；要出门也能连，得在路由器上做端口映射或用内网穿透。
+          </div>
+        </div>
+
+        <h2>开机自启</h2>
+        <div class="card">
+          <label style="display:flex;align-items:center;gap:10px;font-size:13px;color:#c3c7e2;cursor:pointer">
+            <input type="checkbox" id="autoOn" style="width:16px;height:16px;accent-color:#a855f7"> 开机自动启动学习台（时间限制才管得住）
+          </label>
+        </div>
+
+        <h2>远程开机</h2>
+        <div class="card">
+          <div style="font-size:12.5px;color:#c3c7e2;line-height:2">
+            手机浏览器发不了网络唤醒包，所以「电脑关着时用手机开机」只有这条路：<br>
+            1. BIOS 里打开 Wake-on-LAN（网络唤醒），网卡属性里勾「允许此设备唤醒计算机」；<br>
+            2. 路由器后台的「网络唤醒 / WOL」里填电脑网卡 MAC；<br>
+            3. 手机连家里 Wi-Fi，进路由器 App 点唤醒。<br>
+            电脑只是睡眠（不是关机）时，这种唤醒最稳。
+          </div>
+          <button class="btn ghost sm" id="wolCheck" style="margin-top:12px">检查本机能不能被唤醒</button>
+          <div id="wolOut" style="font-size:12px;color:#b6bad8;white-space:pre-wrap;margin-top:10px;line-height:1.8"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="mask" id="mask">
+  <div class="modal">
+    <h3 id="modalTitle">订正错题</h3>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+/* ================= 数据层 ================= */
+const LS = 'hkc_study_v2';
+const SUBJECT_COLOR = {数学:'数学',英语:'英语',编程:'编程'};
+
+function fmtDate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function today(){return fmtDate(new Date());}
+function newUser(name){
+  return {name:name, points:0, checkins:[], seconds:{}, wrongs:[], todos:[],
+    pomo:{total:0, byDay:{}}, stats:{mathR:0,mathW:0,wordR:0,wordW:0,codeR:0,codeW:0,poemR:0,poemW:0},
+    ach:[], learned:[], solved:[], fixed:0, dayStats:{},
+    settings:{goalMin:30, goalQ:20, eye:true, grade:3}, myWords:[], retrained:0};
+}
+function normalize(u){
+  if(!u || typeof u!=='object') return newUser('我');
+  if(!u.settings) u.settings={goalMin:30, goalQ:20, eye:true, grade:3};
+  if(!u.settings.grade) u.settings.grade=3;
+  if(!Array.isArray(u.myWords)) u.myWords=[];
+  if(typeof u.retrained!=='number') u.retrained=0;
+  u.stats=Object.assign({mathR:0,mathW:0,wordR:0,wordW:0,codeR:0,codeW:0,poemR:0,poemW:0}, u.stats||{});
+  ['checkins','wrongs','todos','ach','learned','solved'].forEach(function(k){ if(!Array.isArray(u[k])) u[k]=[]; });
+  if(!u.pomo || typeof u.pomo!=='object') u.pomo={total:0,byDay:{}};
+  if(!u.pomo.byDay) u.pomo.byDay={};
+  if(!u.seconds) u.seconds={};
+  if(!u.dayStats) u.dayStats={};
+  if(typeof u.points!=='number') u.points=0;
+  if(typeof u.fixed!=='number') u.fixed=0;
+  if(!u.name) u.name='我';
+  return u;
+}
+function loadDB(){
+  try{
+    const raw = localStorage.getItem(LS);
+    if(raw){ const d = JSON.parse(raw); if(d && d.users && d.active && d.users[d.active]){
+      Object.keys(d.users).forEach(function(k){ d.users[k]=normalize(d.users[k]); });
+      return d;
+    } }
+  }catch(e){}
+  return {active:'u1', users:{u1:newUser('我')}};
+}
+let DB = loadDB();
+function save(){ try{ localStorage.setItem(LS, JSON.stringify(DB)); }catch(e){} }
+function U(){ return DB.users[DB.active]; }
+
+/* ================= 通用 UI ================= */
+let toastTimer=null;
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('on'),2200);
+}
+function el(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+/* ================= 积分 / 成就 ================= */
+const ACHS = [
+  {id:'check1', name:'第一次打卡', icon:'🎯'},
+  {id:'streak3', name:'三天不落', icon:'🔥'},
+  {id:'streak7', name:'一周坚持', icon:'🏅'},
+  {id:'streak30', name:'月度铁人', icon:'👑'},
+  {id:'right50', name:'口算小达人', icon:'➕'},
+  {id:'right200', name:'口算大师', icon:'⚡'},
+  {id:'word50', name:'单词收集者', icon:'🔤'},
+  {id:'pomo10', name:'专注十段', icon:'🍅'},
+  {id:'pomo120', name:'两小时专注', icon:'🧠'},
+  {id:'fix10', name:'错题清零', icon:'📕'},
+  {id:'codeAll', name:'编程通关', icon:'💻'},
+  {id:'todoAll', name:'清单清空', icon:'✅'},
+  {id:'p500', name:'五百积分', icon:'💎'},
+  {id:'streak14', name:'两周不落', icon:'🗓️'},
+  {id:'poem30', name:'古诗达人', icon:'📜'},
+  {id:'goal1', name:'今日达标', icon:'⭕'},
+  {id:'retrain10', name:'错题重练', icon:'🔁'},
+  {id:'myword5', name:'自建单词本', icon:'📝'}
+];
+function totalRight(u){return u.stats.mathR+u.stats.wordR+u.stats.codeR;}
+function totalSeconds(u){let s=0;for(const k in u.seconds)s+=u.seconds[k];return s;}
+function checkAch(){
+  const u=U(), st=streak(), got=new Set(u.ach);
+  const cond = {
+    check1: u.checkins.length>=1,
+    streak3: st>=3, streak7: st>=7, streak30: st>=30,
+    right50: totalRight(u)>=50, right200: totalRight(u)>=200,
+    word50: u.learned.length>=50,
+    pomo10: u.pomo.total>=10,
+    pomo120: (u.pomo.total*25)>=120 || (totalSeconds(u)/60)>=120,
+    fix10: u.fixed>=10,
+    codeAll: u.solved.length>=CODE.length,
+    todoAll: u.todos.length>0 && u.todos.every(t=>t.done),
+    p500: u.points>=500,
+    streak14: st>=14,
+    poem30: (u.stats.poemR||0)>=30,
+    goal1: minutesOf(u,today())>=u.settings.goalMin,
+    retrain10: u.retrained>=10,
+    myword5: u.myWords.length>=5
+  };
+  let newOnes=[];
+  ACHS.forEach(a=>{ if(cond[a.id] && !got.has(a.id)){ u.ach.push(a.id); newOnes.push(a); } });
+  if(newOnes.length){ save(); newOnes.forEach(a=>toast('🏆 解锁成就：'+a.name)); }
+}
+
+/* ================= 页面切换 ================= */
+let currentPage='today';
+function go(page){
+  currentPage=page;
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on', p.id==='page-'+page));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on', b.dataset.page===page));
+  el('main').scrollTop=0;
+  renderAll();
+}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
+  const t=b.dataset.go;
+  if(t==='focus'){go('focus');return;}
+  go('practice');
+  setPracticeTab(t);
+});
+
+/* ================= 今日页 ================= */
+function streak(){
+  const set=new Set(U().checkins);
+  let d=new Date(), n=0;
+  if(!set.has(fmtDate(d))){ d.setDate(d.getDate()-1); if(!set.has(fmtDate(d))) return 0; }
+  while(set.has(fmtDate(d))){ n++; d.setDate(d.getDate()-1); }
+  return n;
+}
+function minutesOf(u, dateStr){ return Math.round((u.seconds[dateStr]||0)/60); }
+function rightToday(u){ return todayRight(u); }
+function bumpToday(u, key, n){
+  const d=today();
+  if(!u.dayStats) u.dayStats={};
+  if(!u.dayStats[d]) u.dayStats[d]={};
+  u.dayStats[d][key]=(u.dayStats[d][key]||0)+n;
+}
+function todayRight(u){
+  const d=u.dayStats && u.dayStats[today()];
+  if(!d) return 0;
+  return (d.mathR||0)+(d.wordR||0)+(d.codeR||0);
+}
+function addPoints(n){
+  U().points += n;
+  save();
+  el('miniPoints').textContent=U().points;
+}
+
+function renderToday(){
+  const u=U(), t=today(), checked=u.checkins.includes(t);
+  const h=new Date().getHours();
+  el('greet').textContent = (h<6?'夜深了，':h<11?'早上好，':h<13?'中午好，':h<18?'下午好，':'晚上好，') + u.name;
+  const wd=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][new Date().getDay()];
+  el('todayDate').textContent = t.replace(/-/g,' / ') + ' · ' + wd;
+
+  el('ringIcon').textContent = checked ? '✅' : '🔥';
+  el('checkinTitle').textContent = checked ? '今天已打卡' : '今天还没打卡';
+  el('checkinSub').textContent = checked ? ('连续打卡 ' + streak() + ' 天，继续保持') : '每天打卡 +10 积分，连续打卡解锁成就';
+  const btn=el('checkinBtn');
+  btn.textContent = checked ? '已打卡' : '打卡';
+  btn.disabled = checked;
+  btn.style.opacity = checked ? .55 : 1;
+  btn.style.cursor = checked ? 'default' : 'pointer';
+
+  el('sToday').innerHTML = minutesOf(u,t) + '<small>分钟</small>';
+  el('sRight').innerHTML = todayRight(u) + '<small>题</small>';
+  el('sStreak').innerHTML = streak() + '<small>天</small>';
+  el('miniPoints').textContent = u.points;
+  el('miniName').textContent = u.name;
+
+  renderGoal();
+  renderTodos();
+  renderBars('bars7', u);
+  renderAchWall();
+}
+function renderGoal(){
+  const u=U(), t=today();
+  const mins=minutesOf(u,t), g=Math.max(1,u.settings.goalMin), gq=Math.max(1,u.settings.goalQ);
+  const rq=todayRight(u);
+  el('goalText').textContent=mins+' / '+g+' 分钟 · 答对 '+rq+' / '+gq+' 题';
+  el('goalBar').style.width=Math.min(100, Math.round(mins/g*100))+'%';
+  const leftM=Math.max(0,g-mins), leftQ=Math.max(0,gq-rq);
+  const parts=[];
+  if(leftM) parts.push(leftM+' 分钟');
+  if(leftQ) parts.push(leftQ+' 道题');
+  el('goalTip').textContent = parts.length ? ('还差 '+parts.join(' + ')+' 达标') : '今天两个目标都达成了，超棒 🎉';
+}
+
+document.getElementById('checkinBtn').onclick=()=>{
+  const u=U(), t=today();
+  if(u.checkins.includes(t)) return;
+  u.checkins.push(t);
+  u.points += 10;
+  save();
+  checkAch();
+  renderToday();
+  toast('打卡成功 +10 积分（连续 '+streak()+' 天）');
+};
+
+function renderTodos(){
+  const u=U(), box=el('todoList');
+  if(!u.todos.length){ box.innerHTML='<div class="empty" style="padding:18px 0">还没有待办，添加一个吧</div>'; return; }
+  box.innerHTML = u.todos.map(t=>
+    '<div class="todo '+(t.done?'done':'')+'" data-id="'+t.id+'">'+
+      '<div class="box">'+(t.done?'✓':'')+'</div>'+
+      '<div class="txt">'+esc(t.text)+'</div>'+
+      '<button class="del">×</button>'+
+    '</div>').join('');
+  box.querySelectorAll('.todo').forEach(row=>{
+    const id=row.dataset.id;
+    row.querySelector('.box').onclick=()=>{
+      const td=U().todos.find(x=>x.id===id); if(!td)return;
+      td.done=!td.done;
+      if(td.done){ addPoints(2); }
+      save(); checkAch(); renderTodos();
+      if(currentPage==='today') renderToday();
+    };
+    row.querySelector('.del').onclick=()=>{
+      U().todos=U().todos.filter(x=>x.id!==id);
+      save(); renderTodos();
+    };
+  });
+}
+function addTodo(){
+  const inp=el('todoInput'), v=inp.value.trim();
+  if(!v) return;
+  U().todos.push({id:'t'+Date.now(), text:v, done:false});
+  save(); inp.value=''; renderTodos();
+}
+el('todoAdd').onclick=addTodo;
+el('todoInput').addEventListener('keydown',e=>{ if(e.key==='Enter') addTodo(); });
+
+function last7(){
+  const arr=[];
+  for(let i=6;i>=0;i--){
+    const d=new Date(); d.setDate(d.getDate()-i);
+    arr.push({d:fmtDate(d), label:(d.getMonth()+1)+'/'+d.getDate()});
+  }
+  return arr;
+}
+function renderBars(id, u){
+  const days=last7();
+  const max=Math.max(1, ...days.map(x=>minutesOf(u,x.d)));
+  el(id).innerHTML = days.map(x=>{
+    const m=minutesOf(u,x.d), h=Math.max(4, Math.round(m/max*100));
+    return '<div class="bar"><div class="n">'+(m||'')+'</div><div class="b" style="height:'+h+'%"></div><div class="t">'+x.label+'</div></div>';
+  }).join('');
+}
+function renderAchWall(){
+  const u=U(), got=new Set(u.ach);
+  el('achCount').textContent = got.size+' / '+ACHS.length;
+  el('achWall').innerHTML = ACHS.map(a=>
+    '<div class="a '+(got.has(a.id)?'got':'')+'" title="'+a.name+'"><div class="i">'+a.icon+'</div><div class="n">'+a.name+'</div></div>'
+  ).join('');
+  el('achWall').querySelectorAll('.a').forEach((node,i)=>{ node.onclick=()=>toast(ACHS[i].name + (got.has(ACHS[i].id)?'（已解锁）':'（未解锁）')); });
+}
+
+/* ================= 数学练习 ================= */
+const MATH={diff:'easy', idx:0, total:10, right:0, q:null, locked:false};
+function rnd(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+function genMath(diff){
+  if(diff==='easy'){
+    const op=Math.random()<.5?'+':'-';
+    let a=rnd(1,10), b=rnd(1,10);
+    if(op==='-'&&a<b){ const t=a; a=b; b=t; }
+    return {text:a+' '+op+' '+b, ans:op==='+'?a+b:a-b};
+  }
+  if(diff==='normal'){
+    const r=Math.random();
+    if(r<.4){ const a=rnd(10,60), b=rnd(10,60); return {text:a+' + '+b, ans:a+b}; }
+    if(r<.75){ let a=rnd(20,90), b=rnd(10,60); if(a<b){const t=a;a=b;b=t;} return {text:a+' - '+b, ans:a-b}; }
+    const a=rnd(2,9), b=rnd(2,9);
+    return {text:a+' × '+b, ans:a*b};
+  }
+  const r=Math.random();
+  if(r<.3){ const a=rnd(100,600), b=rnd(100,600); return {text:a+' + '+b, ans:a+b}; }
+  if(r<.55){ let a=rnd(200,900), b=rnd(100,400); if(a<b){const t=a;a=b;b=t;} return {text:a+' - '+b, ans:a-b}; }
+  if(r<.8){ const a=rnd(11,49), b=rnd(2,9); return {text:a+' × '+b, ans:a*b}; }
+  const b=rnd(2,9), q=rnd(2,19);
+  return {text:(b*q)+' ÷ '+b, ans:q};
+}
+function setPracticeTab(tab){
+  document.querySelectorAll('#practiceTabs .chip').forEach(c=>c.classList.toggle('on', c.dataset.tab===tab));
+  ['math','word','poem','code'].forEach(k=>{ el('pane-'+k).style.display = (k===tab?'':'none'); });
+  if(tab==='code') renderCode();
+  if(tab==='word'){ renderWordCards(); renderMyWords(); }
+  if(tab==='poem') renderPoemSetup();
+}
+document.querySelectorAll('#practiceTabs .chip').forEach(c=>c.onclick=()=>setPracticeTab(c.dataset.tab));
+document.querySelectorAll('#diffChips .chip').forEach(c=>c.onclick=()=>{
+  document.querySelectorAll('#diffChips .chip').forEach(x=>x.classList.remove('on'));
+  c.classList.add('on'); MATH.diff=c.dataset.diff;
+});
+function startMath(){
+  MATH.idx=0; MATH.right=0; MATH.locked=false;
+  el('mathSetup').style.display='none'; el('mathDone').style.display='none'; el('mathRun').style.display='';
+  nextMath();
+}
+function nextMath(){
+  if(MATH.idx>=MATH.total){ finishMath(); return; }
+  MATH.q=genMath(MATH.diff); MATH.locked=false;
+  el('mathIdx').textContent='第 '+(MATH.idx+1)+' / '+MATH.total+' 题';
+  el('mathQ').textContent=MATH.q.text+' = ?';
+  el('mathInput').value='';
+  el('mathInput').disabled=false;
+  el('mathInput').focus();
+  el('mathFb').textContent=''; el('mathFb').className='fb';
+  el('mathSubmit').textContent='提交';
+  el('mathSubmit').dataset.mode='submit';
+  el('mathBar').style.width=(MATH.idx/MATH.total*100)+'%';
+}
+function submitMath(){
+  const btn=el('mathSubmit');
+  if(btn.dataset.mode==='next'){ MATH.idx++; nextMath(); return; }
+  if(MATH.locked) return;
+  const raw=el('mathInput').value.trim();
+  if(raw===''){ el('mathInput').focus(); return; }
+  const val=Number(raw);
+  const u=U();
+  MATH.locked=true;
+  if(val===MATH.q.ans){
+    MATH.right++; u.stats.mathR++; bumpToday(u,'mathR',1); u.points+=2;
+    el('mathFb').className='fb ok'; el('mathFb').textContent='✓ 答对了 +2 积分';
+  }else{
+    u.stats.mathW++;
+    bumpToday(u,'mathW',1);
+    addWrong('数学', MATH.q.text+' = ?', String(MATH.q.ans), raw);
+    el('mathFb').className='fb no'; el('mathFb').textContent='✗ 正确答案是 '+MATH.q.ans+'（已收入错题本）';
+  }
+  save(); checkAch();
+  el('mathInput').disabled=true;
+  el('mathSubmit').textContent = (MATH.idx+1>=MATH.total?'看结果':'下一题');
+  el('mathSubmit').dataset.mode='next';
+}
+el('mathStart').onclick=startMath;
+el('mathSubmit').onclick=submitMath;
+el('mathInput').addEventListener('keydown',e=>{ if(e.key==='Enter') submitMath(); });
+el('mathAgain').onclick=startMath;
+el('mathBack').onclick=()=>{ el('mathSetup').style.display=''; el('mathDone').style.display='none'; };
+function finishMath(){
+  el('mathRun').style.display='none'; el('mathDone').style.display='';
+  const r=MATH.right, t=MATH.total;
+  el('mdIcon').textContent = r===t?'🏆':r>=t*0.7?'🎉':'💪';
+  el('mdTitle').textContent = r===t?'全对，太强了':r>=t*0.7?'不错，继续保持':'再练一轮会更好';
+  el('mdSub').textContent = '答对 '+r+' / '+t+' 题，获得 '+(r*2)+' 积分'+(r<t?'，错题已进错题本':'');
+  el('mathBar').style.width='100%';
+  save(); checkAch(); renderToday();
+}
+
+/* ================= 英语单词 ================= */
+const WORDS = [
+ ['apple','苹果'],['banana','香蕉'],['orange','橙子'],['water','水'],['milk','牛奶'],['bread','面包'],
+ ['rice','米饭'],['egg','鸡蛋'],['cat','猫'],['dog','狗'],['bird','鸟'],['fish','鱼'],['tiger','老虎'],
+ ['panda','熊猫'],['rabbit','兔子'],['elephant','大象'],['monkey','猴子'],['horse','马'],['red','红色'],
+ ['blue','蓝色'],['green','绿色'],['yellow','黄色'],['black','黑色'],['white','白色'],['one','一'],
+ ['two','二'],['three','三'],['four','四'],['five','五'],['six','六'],['seven','七'],['eight','八'],
+ ['nine','九'],['ten','十'],['book','书'],['pen','钢笔'],['pencil','铅笔'],['bag','书包'],['desk','书桌'],
+ ['chair','椅子'],['school','学校'],['teacher','老师'],['student','学生'],['friend','朋友'],['family','家庭'],
+ ['mother','妈妈'],['father','爸爸'],['brother','兄弟'],['sister','姐妹'],['home','家'],['happy','快乐的'],
+ ['big','大的'],['small','小的'],['tall','高的'],['short','矮的'],['good','好的'],['run','跑'],['jump','跳'],
+ ['swim','游泳'],['read','阅读'],['write','写'],['sing','唱歌'],['dance','跳舞'],['morning','早上'],
+ ['night','夜晚'],['today','今天'],['week','星期'],['year','年']
+];
+let wordDeck=[], wordPos=0;
+function shuffle(a){ const b=a.slice(); for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];} return b; }
+function allWords(){ return WORDS.concat(U().myWords.map(w=>[w.e,w.c])); }
+function renderMyWords(){
+  const u=U(), box=el('nwList');
+  if(!u.myWords.length){ box.innerHTML='还没有自定义单词，上面填一个加进来'; return; }
+  box.innerHTML = u.myWords.map((w,i)=>'<span style="margin-right:14px;display:inline-block">'+esc(w.e)+' · '+esc(w.c)+'<a href="javascript:;" data-dw="'+i+'" style="color:#f87171;margin-left:6px;text-decoration:none">×</a></span>').join('');
+  box.querySelectorAll('[data-dw]').forEach(a=>a.onclick=()=>{
+    U().myWords.splice(Number(a.dataset.dw),1); save(); renderMyWords();
+  });
+}
+el('nwAdd').onclick=()=>{
+  const en=(el('nwEn').value||'').trim(), cn=(el('nwCn').value||'').trim();
+  if(!en||!cn){ toast('英文和中文都要填'); return; }
+  if(!/^[a-zA-Z][a-zA-Z '\-]*$/.test(en)){ toast('英文只能填字母'); return; }
+  const u=U();
+  if(WORDS.some(w=>w[0].toLowerCase()===en.toLowerCase()) || u.myWords.some(w=>w.e.toLowerCase()===en.toLowerCase())){
+    toast('这个单词已经在词库里了'); return;
+  }
+  u.myWords.push({e:en, c:cn}); save(); checkAch(); renderMyWords();
+  el('nwEn').value=''; el('nwCn').value='';
+  toast('已加入我的单词本');
+};
+el('nwEn').addEventListener('keydown',e=>{ if(e.key==='Enter') el('nwCn').focus(); });
+el('nwCn').addEventListener('keydown',e=>{ if(e.key==='Enter') el('nwAdd').click(); });
+function renderWordCards(){
+  wordDeck = shuffle(wordPool()).slice(0,10); wordPos=0;
+  drawCard();
+}
+function drawCard(){
+  const w=wordDeck[wordPos];
+  el('wordCardArea').innerHTML =
+    '<div class="flash"><div class="inner" id="flashInner">'+
+      '<div class="f front"><div><div class="w">'+w[0]+'</div><div class="hint">点击卡片看中文 · 第 '+(wordPos+1)+' / '+wordDeck.length+' 个</div></div></div>'+
+      '<div class="f back"><div><div class="c">'+w[1]+'</div><div class="hint">点击翻回英文</div></div></div>'+
+    '</div></div>'+
+    '<div class="row" style="margin-bottom:4px">'+
+      '<button class="btn ghost sm" id="wPrev">上一个</button>'+
+      '<button class="btn sm" id="wKnown">我记住了 +1</button>'+
+      '<button class="btn ghost sm" id="wNext">下一个</button>'+
+    '</div>';
+  el('flashInner').onclick=()=>el('flashInner').classList.toggle('flip');
+  el('wPrev').onclick=()=>{ wordPos=(wordPos-1+wordDeck.length)%wordDeck.length; drawCard(); };
+  el('wNext').onclick=()=>{ wordPos=(wordPos+1)%wordDeck.length; drawCard(); };
+  el('wKnown').onclick=()=>{
+    const u=U();
+    if(!u.learned.includes(w[0])){ u.learned.push(w[0]); u.points+=1; }
+    save(); checkAch();
+    toast('已记住 '+w[0]+'，累计 '+u.learned.length+' 个单词');
+    wordPos=(wordPos+1)%wordDeck.length; drawCard();
+  };
+}
+document.querySelectorAll('[data-wmode]').forEach(c=>c.onclick=()=>{
+  document.querySelectorAll('[data-wmode]').forEach(x=>x.classList.remove('on'));
+  c.classList.add('on');
+  const isCard=c.dataset.wmode==='card';
+  el('wordCardArea').style.display=isCard?'':'none';
+  el('wordTestArea').style.display=isCard?'none':'';
+});
+const WT={list:[],idx:0,right:0,locked:false,q:null};
+el('wordTestStart').onclick=()=>{
+  WT.list=shuffle(wordPool()).slice(0,10); WT.idx=0; WT.right=0;
+  el('wordTestBox').style.display='';
+  nextWord();
+};
+function nextWord(){
+  if(WT.idx>=WT.list.length){ finishWord(); return; }
+  WT.q=WT.list[WT.idx]; WT.locked=false;
+  el('wordIdx').textContent='第 '+(WT.idx+1)+' / '+WT.list.length+' 题';
+  el('wordQ').textContent=WT.q[1];
+  const hint=WT.q[0].length>1 ? WT.q[0][0]+' '+'_ '.repeat(WT.q[0].length-1).trim() : WT.q[0][0];
+  el('wordHint').textContent='提示：'+hint+'（'+WT.q[0].length+' 个字母）';
+  el('wordInput').value=''; el('wordInput').disabled=false; el('wordInput').focus();
+  el('wordFb').textContent=''; el('wordFb').className='fb';
+  el('wordSubmit').textContent='提交'; el('wordSubmit').dataset.mode='submit';
+  el('wordBar').style.width=(WT.idx/WT.list.length*100)+'%';
+}
+function submitWord(){
+  const btn=el('wordSubmit');
+  if(btn.dataset.mode==='next'){ WT.idx++; nextWord(); return; }
+  if(WT.locked) return;
+  const v=el('wordInput').value.trim().toLowerCase();
+  if(!v){ el('wordInput').focus(); return; }
+  WT.locked=true;
+  const u=U();
+  if(v===WT.q[0].toLowerCase()){
+    WT.right++; u.stats.wordR++; bumpToday(u,'wordR',1); u.points+=3;
+    if(!u.learned.includes(WT.q[0])) u.learned.push(WT.q[0]);
+    el('wordFb').className='fb ok'; el('wordFb').textContent='✓ 拼对了 +3 积分';
+  }else{
+    u.stats.wordW++;
+    bumpToday(u,'wordW',1);
+    addWrong('英语', WT.q[1]+'（'+WT.q[0].length+' 个字母）', WT.q[0], v);
+    el('wordFb').className='fb no'; el('wordFb').textContent='✗ 正确拼写是 '+WT.q[0]+'（已收入错题本）';
+  }
+  save(); checkAch();
+  el('wordInput').disabled=true;
+  el('wordSubmit').textContent=(WT.idx+1>=WT.list.length?'看结果':'下一题');
+  el('wordSubmit').dataset.mode='next';
+}
+el('wordSubmit').onclick=submitWord;
+el('wordInput').addEventListener('keydown',e=>{ if(e.key==='Enter') submitWord(); });
+function finishWord(){
+  el('wordBar').style.width='100%';
+  el('wordQ').textContent='完成！';
+  el('wordHint').textContent='答对 '+WT.right+' / '+WT.list.length+' 个，获得 '+(WT.right*3)+' 积分';
+  el('wordInput').style.display='none';
+  el('wordFb').textContent='';
+  el('wordSubmit').textContent='再来一轮'; el('wordSubmit').dataset.mode='restart';
+  el('wordSubmit').onclick=()=>{
+    el('wordSubmit').onclick=submitWord;
+    el('wordInput').style.display=''; el('wordTestStart').click();
+  };
+  toast('拼写测试完成：答对 '+WT.right+' 个');
+}
+
+/* ================= 语文 · 古诗默写 ================= */
+const POEMS=[
+  {t:'静夜思',a:'李白',d:'唐',l:['床前明月光','疑是地上霜','举头望明月','低头思故乡']},
+  {t:'春晓',a:'孟浩然',d:'唐',l:['春眠不觉晓','处处闻啼鸟','夜来风雨声','花落知多少']},
+  {t:'咏鹅',a:'骆宾王',d:'唐',l:['鹅鹅鹅','曲项向天歌','白毛浮绿水','红掌拨清波']},
+  {t:'悯农',a:'李绅',d:'唐',l:['锄禾日当午','汗滴禾下土','谁知盘中餐','粒粒皆辛苦']},
+  {t:'登鹳雀楼',a:'王之涣',d:'唐',l:['白日依山尽','黄河入海流','欲穷千里目','更上一层楼']},
+  {t:'望庐山瀑布',a:'李白',d:'唐',l:['日照香炉生紫烟','遥看瀑布挂前川','飞流直下三千尺','疑是银河落九天']},
+  {t:'绝句',a:'杜甫',d:'唐',l:['两个黄鹂鸣翠柳','一行白鹭上青天','窗含西岭千秋雪','门泊东吴万里船']},
+  {t:'江雪',a:'柳宗元',d:'唐',l:['千山鸟飞绝','万径人踪灭','孤舟蓑笠翁','独钓寒江雪']},
+  {t:'村居',a:'高鼎',d:'清',l:['草长莺飞二月天','拂堤杨柳醉春烟','儿童散学归来早','忙趁东风放纸鸢']},
+  {t:'小池',a:'杨万里',d:'宋',l:['泉眼无声惜细流','树阴照水爱晴柔','小荷才露尖尖角','早有蜻蜓立上头']}
+];
+const AUTHORS=['李白','杜甫','王之涣','孟浩然','杨万里','高鼎','柳宗元','骆宾王','李绅'];
+function cleanTxt(s){ return String(s).replace(/[\s，。！？、；：""''《》,.!?;:"']/g,''); }
+function renderPoemSetup(){
+  el('poemList').innerHTML = poemPool().map(p=>'《'+p.t+'》'+p.a+' · '+p.l[0]).join('<br>');
+}
+const PM={list:[],idx:0,right:0,locked:false,q:null};
+function buildPoemQuestions(){
+  const ps=shuffle(poemPool()), arr=[];
+  for(let i=0;i<10;i++){
+    const p=ps[i%ps.length];
+    if(i%2===0){
+      const li=Math.floor(Math.random()*3);
+      arr.push({type:'fill', p:p, ask:p.l[li], ans:p.l[li+1]});
+    }else{
+      const others=shuffle(AUTHORS.filter(a=>a!==p.a)).slice(0,3);
+      arr.push({type:'choice', p:p, opts:shuffle([p.a].concat(others)), ans:p.a});
+    }
+  }
+  return arr;
+}
+el('poemStart').onclick=()=>{
+  PM.list=buildPoemQuestions(); PM.idx=0; PM.right=0;
+  el('poemSetup').style.display='none'; el('poemRun').style.display='';
+  el('poemSubmit').onclick=submitPoem;
+  nextPoem();
+};
+function nextPoem(){
+  if(PM.idx>=PM.list.length){ finishPoem(); return; }
+  const q=PM.list[PM.idx]; PM.q=q; PM.locked=false;
+  el('poemIdx').textContent='第 '+(PM.idx+1)+' / '+PM.list.length+' 题';
+  el('poemTag').textContent='《'+q.p.t+'》· '+q.p.a+'（'+q.p.d+'）';
+  el('poemFb').textContent=''; el('poemFb').className='fb';
+  el('poemSubmit').dataset.mode='submit'; el('poemSubmit').textContent='提交';
+  el('poemBar').style.width=(PM.idx/PM.list.length*100)+'%';
+  if(q.type==='fill'){
+    el('poemQ').innerHTML = q.ask+'，<span style="opacity:.4">＿＿＿＿</span><small>补写下一句 · '+q.ans.length+' 个字 · 标点可不写</small>';
+    el('poemOptions').style.display='none';
+    el('poemAnsLine').style.display='flex';
+    el('poemInput').style.display=''; el('poemInput').disabled=false; el('poemInput').value='';
+    setTimeout(()=>el('poemInput').focus(),80);
+  }else{
+    el('poemQ').innerHTML = '《'+q.p.t+'》的作者是谁？<small>选出正确诗人</small>';
+    el('poemOptions').style.display='';
+    el('poemAnsLine').style.display='none';
+    el('poemOptions').innerHTML = q.opts.map(o=>'<button class="opt" data-po="'+esc(o)+'">'+esc(o)+'</button>').join('');
+    el('poemOptions').querySelectorAll('[data-po]').forEach(b=>b.onclick=()=>{
+      if(PM.locked) return;
+      judgePoem(b.dataset.po, b.dataset.po);
+      const q2=PM.q;
+      el('poemOptions').querySelectorAll('[data-po]').forEach(x=>{
+        if(x.dataset.po===q2.ans) x.classList.add('right');
+        else if(x===b) x.classList.add('wrong');
+      });
+    });
+  }
+}
+function submitPoem(){
+  const btn=el('poemSubmit');
+  if(btn.dataset.mode==='next'){ PM.idx++; nextPoem(); return; }
+  if(PM.locked) return;
+  const v=el('poemInput').value.trim();
+  if(!v){ el('poemInput').focus(); return; }
+  judgePoem(cleanTxt(v)===cleanTxt(PM.q.ans), v);
+}
+el('poemInput') && el('poemInput').addEventListener('keydown',e=>{ if(e.key==='Enter') submitPoem(); });
+function judgePoem(ok, your){
+  if(PM.locked) return;
+  PM.locked=true;
+  const u=U(), q=PM.q;
+  if(ok){
+    PM.right++; u.stats.poemR++; bumpToday(u,'poemR',1); u.points+=3;
+    el('poemFb').className='fb ok'; el('poemFb').textContent='✓ 答对了 +3 积分';
+  }else{
+    u.stats.poemW++; bumpToday(u,'poemW',1);
+    const qt = q.type==='fill' ? ('《'+q.p.t+'》'+q.ask+'，____') : ('《'+q.p.t+'》的作者');
+    addWrong('语文', qt, q.ans, your);
+    el('poemFb').className='fb no'; el('poemFb').textContent='✗ 正确答案：'+q.ans+'（已收入错题本）';
+  }
+  save(); checkAch();
+  el('poemSubmit').style.display='';
+  el('poemSubmit').textContent=(PM.idx+1>=PM.list.length?'看结果':'下一题');
+  el('poemSubmit').dataset.mode='next';
+}
+function finishPoem(){
+  el('poemBar').style.width='100%';
+  el('poemQ').textContent='完成！';
+  el('poemOptions').style.display='none';
+  el('poemAnsLine').style.display='none';
+  el('poemTag').textContent='答对 '+PM.right+' / '+PM.list.length+' 题，获得 '+(PM.right*3)+' 积分';
+  el('poemSubmit').textContent='再来一轮';
+  el('poemSubmit').onclick=()=>{ el('poemSubmit').onclick=submitPoem; el('poemStart').click(); };
+  toast('古诗默写完成：答对 '+PM.right+' 题');
+  save(); checkAch(); renderToday();
+}
+
+/* ================= 编程闯关 ================= */
+const CODE = [
+  {q:'在 JavaScript 里，要弹出提示框应该用哪个？', o:['alert("你好")','print("你好")','echo("你好")','popup("你好")'], a:0,
+   e:'alert() 是浏览器提供的弹窗函数，括号里放要显示的字符串。'},
+  {q:'HTML 里字号最大的标题标签是？', o:['<h1>','<h6>','<title>','<head>'], a:0,
+   e:'h1 到 h6 由大到小，h1 最大；title 是网页标签栏的名字。'},
+  {q:'CSS 里改变文字颜色的属性是？', o:['color','font','text-color','background'], a:0,
+   e:'color 控制文字颜色，background 控制背景。'},
+  {q:'JavaScript 中 2 + 3 * 4 的结果是？', o:['14','20','9','24'], a:0,
+   e:'先乘除后加减，3*4=12，再加 2 等于 14。'},
+  {q:'声明一个可以改变的变量，用哪个关键字？', o:['let','const','var let','define'], a:0,
+   e:'let 声明变量（可改），const 声明常量（不可改）。'},
+  {q:'在网页里插入一张图片用哪个标签？', o:['<img>','<image>','<pic>','<photo>'], a:0,
+   e:'<img src="图片地址">，src 是图片路径。'},
+  {q:'把网页背景设为蓝色的 CSS 写法是？', o:['background: blue;','color: blue;','bg: blue;','background = blue;'], a:0,
+   e:'CSS 用「属性: 值;」的格式，等号不是 CSS 语法。'},
+  {q:'想判断两个值是否完全相等（含类型），用哪个运算符？', o:['===','==','=','!='], a:0,
+   e:'=== 严格相等，== 会先转类型，= 是赋值。'},
+  {q:'点击按钮时触发的事件名是？', o:['click','press','tap','down'], a:0,
+   e:'元素.addEventListener("click", 函数) 监听点击。'},
+  {q:'把内容打印到浏览器控制台，应该写？', o:['console.log("hi")','document.print("hi")','alert.log("hi")','write.console("hi")'], a:0,
+   e:'console.log() 是最常用的调试输出方法，按 F12 看控制台。'}
+];
+/* 打乱每题选项顺序，避免正确答案总在第一个 */
+CODE.forEach(c=>{
+  const pairs=c.o.map((t,i)=>({t:t,i:i}));
+  for(let i=pairs.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const tmp=pairs[i]; pairs[i]=pairs[j]; pairs[j]=tmp; }
+  c.o=pairs.map(p=>p.t);
+  c.a=pairs.findIndex(p=>p.i===c.a);
+});
+const codeShown=new Set();
+function renderCode(){
+  const u=U();
+  el('codeScore').textContent = u.solved.length+' / '+CODE.length;
+  el('codeList').innerHTML = CODE.map((c,i)=>{
+    const done=u.solved.includes(i), show=done||codeShown.has(i);
+    const exText = (done?'✓ 答对了。':'再想想～ 正确答案是：'+esc(c.o[c.a])+'。')+esc(c.e);
+    return '<div class="card" style="margin-bottom:12px">'+
+      '<div style="display:flex;justify-content:space-between;gap:10px;margin-bottom:10px">'+
+        '<div style="font-size:14.5px;line-height:1.5">第 '+(i+1)+' 关：'+esc(c.q)+'</div>'+
+        (done?'<span style="color:#34d399;font-size:12px;white-space:nowrap">已通关</span>':'')+
+      '</div>'+
+      '<div class="opts">'+c.o.map((o,j)=>'<button class="opt '+(done&&j===c.a?'right':'')+'" data-q="'+i+'" data-o="'+j+'">'+esc(o)+'</button>').join('')+'</div>'+
+      '<div class="explain" id="ex'+i+'" style="'+(show?'display:block':'')+'">'+exText+'</div>'+
+    '</div>';
+  }).join('');
+  el('codeList').querySelectorAll('.opt').forEach(b=>{
+    b.onclick=()=>answerCode(Number(b.dataset.q), Number(b.dataset.o), b);
+  });
+}
+function answerCode(qi, oi, btn){
+  const u=U(), c=CODE[qi];
+  if(!u.solved.includes(qi)){
+    if(oi===c.a){
+      u.solved.push(qi); u.stats.codeR++; bumpToday(u,'codeR',1); u.points+=5;
+      toast('通关 +5 积分');
+    }else{
+      u.stats.codeW++;
+      bumpToday(u,'codeW',1);
+      addWrong('编程', c.q, c.o[c.a], c.o[oi], c.o);
+      toast('答错了，已进错题本');
+    }
+    save(); checkAch();
+  }
+  codeShown.add(qi);
+  renderCode();
+}
+
+/* ================= 错题本 ================= */
+function addWrong(subject, q, a, y, opts){
+  U().wrongs.unshift({id:'w'+Date.now()+Math.random().toString(36).slice(2,6), subject:subject, q:q, a:a, y:y, t:Date.now(), opts:opts||null, done:false});
+  save();
+}
+let wrongFilter='all';
+document.querySelectorAll('#wrongFilter .chip').forEach(c=>c.onclick=()=>{
+  document.querySelectorAll('#wrongFilter .chip').forEach(x=>x.classList.remove('on'));
+  c.classList.add('on'); wrongFilter=c.dataset.f; renderWrong();
+});
+function renderWrong(){
+  const all=U().wrongs;
+  el('wrongStat').textContent='共 '+all.length+' 题 · 未订正 '+all.filter(w=>!w.done).length+' 题';
+  const list=all.filter(w=>wrongFilter==='all'||w.subject===wrongFilter);
+  const box=el('wrongList');
+  if(!list.length){ box.innerHTML='<div class="empty">暂时没有错题，去练习里试试吧 🎯</div>'; return; }
+  box.innerHTML = list.map(w=>{
+    const d=new Date(w.t);
+    const time=(d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+    return '<div class="wrong">'+
+      '<div class="top"><span class="tag">'+w.subject+'</span><span style="font-size:11px;color:#6c719a">'+time+(w.done?' · 已订正':'')+'</span></div>'+
+      '<div class="q">'+esc(w.q)+'</div>'+
+      '<div class="meta">你的答案：<b>'+esc(w.y||'（空）')+'</b>　正确答案：<i>'+esc(w.a)+'</i></div>'+
+      '<div class="acts">'+
+        '<button class="btn sm main" data-fix="'+w.id+'">重做</button>'+
+        '<button class="btn sm ghost" data-del="'+w.id+'">删除</button>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+  box.querySelectorAll('[data-fix]').forEach(b=>b.onclick=()=>openRedo(b.dataset.fix));
+  box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
+    U().wrongs=U().wrongs.filter(x=>x.id!==b.dataset.del);
+    save(); renderWrong(); toast('已删除');
+  });
+}
+const mask=el('mask');
+mask.onclick=e=>{ if(e.target===mask) mask.classList.remove('on'); };
+function openRedo(id){
+  const w=U().wrongs.find(x=>x.id===id); if(!w) return;
+  el('modalTitle').textContent='重做 · '+w.subject;
+  let body='<div style="font-size:16px;margin-bottom:16px;line-height:1.5">'+esc(w.q)+'</div>';
+  if(w.opts){
+    body+='<div>'+w.opts.map((o,i)=>'<button class="opt" data-pick="'+i+'">'+esc(o)+'</button>').join('')+'</div>';
+  }else{
+    body+='<div class="ansline"><input type="text" id="redoInput" placeholder="再答一次"><button class="btn main" id="redoGo">提交</button></div>';
+  }
+  body+='<div class="fb" id="redoFb"></div>';
+  el('modalBody').innerHTML=body;
+  mask.classList.add('on');
+  const judge=(ok)=>{
+    const fb=el('redoFb');
+    if(ok){
+      const u=U(); u.points+=3; u.fixed++; w.done=true; save(); checkAch();
+      fb.className='fb ok'; fb.textContent='✓ 订正正确 +3 积分';
+      setTimeout(()=>{ mask.classList.remove('on'); renderWrong(); renderToday(); },900);
+    }else{
+      fb.className='fb no'; fb.textContent='✗ 再想想，正确答案是 '+w.a;
+    }
+  };
+  if(w.opts){
+    document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
+      document.querySelectorAll('[data-pick]').forEach(x=>x.classList.remove('right','wrong'));
+      const i=Number(b.dataset.pick);
+      if(w.opts[i]===w.a){ b.classList.add('right'); judge(true); }
+      else { b.classList.add('wrong'); judge(false); }
+    });
+  }else{
+    const go=()=>{
+      const v=el('redoInput').value.trim();
+      if(!v) return;
+      judge(v.toLowerCase()===String(w.a).toLowerCase());
+    };
+    el('redoGo').onclick=go;
+    el('redoInput').addEventListener('keydown',e=>{ if(e.key==='Enter') go(); });
+    setTimeout(()=>el('redoInput').focus(),100);
+  }
+}
+
+/* ================= 错题随机重练 ================= */
+const RET={list:[],idx:0,right:0};
+el('retrainBtn').onclick=()=>{
+  const u=U();
+  if(!u.wrongs.length){ toast('错题本是空的，先去练几道题吧'); return; }
+  const pool=u.wrongs.slice().sort((a,b)=>(a.done?1:0)-(b.done?1:0));
+  RET.list=shuffle(pool).slice(0,10); RET.idx=0; RET.right=0;
+  showRetrain();
+};
+function showRetrain(){
+  if(RET.idx>=RET.list.length){
+    el('modalTitle').textContent='重练完成';
+    el('modalBody').innerHTML='<div style="text-align:center;padding:8px 0 18px"><div style="font-size:40px">'+
+      (RET.right===RET.list.length?'🏆':'💪')+'</div><div style="font-size:16px;margin:12px 0 6px">答对 '+
+      RET.right+' / '+RET.list.length+' 题</div><div style="color:var(--sub);font-size:13px">订正正确 +3 积分</div></div>'+
+      '<button class="btn main" style="width:100%" id="retrainClose">完成</button>';
+    el('retrainClose').onclick=()=>{ mask.classList.remove('on'); renderWrong(); renderToday(); };
+    save(); checkAch();
+    return;
+  }
+  const w=RET.list[RET.idx];
+  el('modalTitle').textContent='错题重练 '+(RET.idx+1)+' / '+RET.list.length;
+  let body='<div style="font-size:12px;color:#c4b5fd;margin-bottom:8px">'+w.subject+(w.done?' · 已订正过':'')+'</div>';
+  body+='<div style="font-size:16px;margin-bottom:16px;line-height:1.55">'+esc(w.q)+'</div>';
+  if(w.opts){
+    body+='<div>'+w.opts.map((o,i)=>'<button class="opt" data-rp="'+i+'">'+esc(o)+'</button>').join('')+'</div>';
+  }else{
+    body+='<div class="ansline"><input type="text" id="retrainInput" placeholder="再答一次"><button class="btn main" id="retrainGo">提交</button></div>';
+  }
+  body+='<div class="fb" id="retrainFb"></div>';
+  el('modalBody').innerHTML=body;
+  mask.classList.add('on');
+  const finish=(ok)=>{
+    const fb=el('retrainFb'), u=U();
+    if(ok){
+      if(!w.done){ w.done=true; u.fixed++; u.retrained++; u.points+=3; fb.className='fb ok'; fb.textContent='✓ 订正正确 +3 积分'; }
+      else { u.retrained++; u.points+=1; fb.className='fb ok'; fb.textContent='✓ 又做对了 +1 积分'; }
+      RET.right++;
+    }else{
+      fb.className='fb no'; fb.textContent='✗ 还是不对，正确答案是 '+w.a;
+    }
+    save(); checkAch();
+    setTimeout(()=>{ RET.idx++; showRetrain(); }, 850);
+  };
+  if(w.opts){
+    el('modalBody').querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{
+      el('modalBody').querySelectorAll('[data-rp]').forEach(x=>x.classList.remove('right','wrong'));
+      const i=Number(b.dataset.rp);
+      if(w.opts[i]===w.a){ b.classList.add('right'); finish(true); }
+      else { b.classList.add('wrong'); finish(false); }
+    });
+  }else{
+    const go=()=>{
+      const v=el('retrainInput').value.trim();
+      if(!v) return;
+      finish(String(v).toLowerCase()===String(w.a).toLowerCase());
+    };
+    el('retrainGo').onclick=go;
+    el('retrainInput').addEventListener('keydown',e=>{ if(e.key==='Enter') go(); });
+    setTimeout(()=>el('retrainInput').focus(),120);
+  }
+}
+
+/* ================= 番茄钟 ================= */
+const POMO={min:25, left:25*60, running:false, timer:null, isBreak:false};
+const C=2*Math.PI*104;
+function drawPomo(){
+  const m=Math.floor(POMO.left/60), s=POMO.left%60;
+  el('pomoTime').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  const ratio=POMO.left/(POMO.min*60);
+  el('pomoRing').style.strokeDashoffset = String(C*(1-ratio));
+  el('pomoLabel').textContent = POMO.isBreak ? (POMO.running?'休息中':(POMO.left===POMO.min*60?'准备休息':'已暂停')) : (POMO.running?'专注中':(POMO.left===POMO.min*60?'准备开始':'已暂停'));
+  el('pomoStart').textContent = POMO.running?'暂停':'开始';
+}
+document.querySelectorAll('#pomoModes .chip').forEach(c=>c.onclick=()=>{
+  document.querySelectorAll('#pomoModes .chip').forEach(x=>x.classList.remove('on'));
+  c.classList.add('on');
+  POMO.min=Number(c.dataset.min); POMO.isBreak=POMO.min===5;
+  POMO.left=POMO.min*60; stopPomo(false); drawPomo();
+});
+function tick(){
+  POMO.left--;
+  if(POMO.left<=0){ POMO.left=0; drawPomo(); finishPomo(); return; }
+  drawPomo();
+}
+function startPomo(){
+  if(POMO.running){ stopPomo(true); return; }
+  POMO.running=true;
+  POMO.timer=setInterval(tick,1000);
+  drawPomo();
+}
+function stopPomo(keepState){
+  POMO.running=false;
+  if(POMO.timer){ clearInterval(POMO.timer); POMO.timer=null; }
+  drawPomo();
+}
+function finishPomo(){
+  stopPomo();
+  const u=U(), t=today();
+  if(!POMO.isBreak){
+    u.pomo.total++; u.pomo.byDay[t]=(u.pomo.byDay[t]||0)+1;
+    u.seconds[t]=(u.seconds[t]||0)+POMO.min*60;
+    u.points+=20; save(); checkAch();
+    toast('🍅 专注完成 +20 积分，已记入 '+POMO.min+' 分钟学习时长');
+  }else{
+    toast('休息结束，回来继续学吧');
+  }
+  beep();
+  setTimeout(()=>{ POMO.left=POMO.min*60; drawPomo(); renderFocus(); renderToday(); },1200);
+}
+function beep(){
+  try{
+    const ac=new (window.AudioContext||window.webkitAudioContext)();
+    const o=ac.createOscillator(), g=ac.createGain();
+    o.connect(g); g.connect(ac.destination);
+    o.type='sine'; o.frequency.value=880;
+    g.gain.setValueAtTime(.16,ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+1.1);
+    o.start(); o.stop(ac.currentTime+1.15);
+  }catch(e){}
+}
+el('pomoStart').onclick=startPomo;
+el('pomoReset').onclick=()=>{ stopPomo(); POMO.left=POMO.min*60; drawPomo(); };
+function renderFocus(){
+  const u=U(), t=today();
+  el('pomoToday').innerHTML=(u.pomo.byDay[t]||0)+'<small>个</small>';
+  el('pomoTotal').innerHTML=Math.round(totalSeconds(u)/60)+'<small>分钟</small>';
+  drawPomo();
+}
+
+/* ================= 我的 ================= */
+const LEVELS=[[0,'青铜学徒'],[100,'白银学徒'],[300,'黄金学徒'],[700,'铂金学者'],[1500,'钻石学者'],[3000,'王者学霸']];
+function levelOf(p){
+  let name=LEVELS[0][1], next=null, prev=0;
+  for(let i=0;i<LEVELS.length;i++){
+    if(p>=LEVELS[i][0]){ name=LEVELS[i][1]; prev=LEVELS[i][0]; next=LEVELS[i+1]||null; }
+  }
+  return {name:name, next:next, cur:prev};
+}
+function weekStart(){
+  const d=new Date();
+  const wd=(d.getDay()+6)%7; // 周一为一周开始
+  d.setDate(d.getDate()-wd); d.setHours(0,0,0,0);
+  return d;
+}
+function renderWeek(u){
+  const s=weekStart();
+  let mins=0,R=0,W=0,pomo=0;
+  for(let i=0;i<7;i++){
+    const d=new Date(s); d.setDate(s.getDate()+i);
+    const k=fmtDate(d), ds=u.dayStats[k]||{};
+    mins+=Math.round((u.seconds[k]||0)/60);
+    R+=(ds.mathR||0)+(ds.wordR||0)+(ds.codeR||0)+(ds.poemR||0);
+    W+=(ds.mathW||0)+(ds.wordW||0)+(ds.codeW||0)+(ds.poemW||0);
+    pomo+=(u.pomo.byDay[k]||0);
+  }
+  const rate=(R+W)?Math.round(R/(R+W)*100)+'%':'—';
+  el('weekReport').innerHTML=[
+    ['本周时长', mins+'<small style="font-size:11px"> 分</small>'],
+    ['本周答对', R+'<small style="font-size:11px"> 题</small>'],
+    ['正确率', rate],
+    ['番茄', pomo+'<small style="font-size:11px"> 个</small>']
+  ].map(x=>'<div class="m"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('');
+}
+function renderHeat(u){
+  let html='';
+  for(let i=29;i>=0;i--){
+    const d=new Date(); d.setDate(d.getDate()-i);
+    const k=fmtDate(d), m=Math.round((u.seconds[k]||0)/60);
+    const lv=m<=0?0 : m<10?1 : m<25?2 : m<50?3 : 4;
+    html+='<i class="'+(lv?'l'+lv:'')+'" title="'+k+' · '+m+' 分钟"></i>';
+  }
+  el('heat').innerHTML=html;
+}
+function renderMe(){
+  const u=U(), lv=levelOf(u.points);
+  el('meName').textContent=u.name;
+  el('meLevel').textContent=lv.name+' · '+u.points+' 积分'+(lv.next?'（再 '+Math.max(0,lv.next[0]-u.points)+' 分升到 '+lv.next[1]+'）':'（满级）');
+  el('mePoints').textContent=u.points;
+  el('meMinutes').innerHTML=Math.round(totalSeconds(u)/60)+'<small>分钟</small>';
+  el('meDays').innerHTML=u.checkins.length+'<small>天</small>';
+  renderBars('bars7b', u);
+  renderWeek(u);
+  renderHeat(u);
+  el('goalMinInput').value=u.settings.goalMin;
+  el('goalQInput').value=u.settings.goalQ;
+  el('eyeToggle').checked=!!u.settings.eye;
+
+  const arr=Object.keys(DB.users).map(k=>({id:k, u:DB.users[k]})).sort((a,b)=>b.u.points-a.u.points);
+  el('rankList').innerHTML=arr.map((x,i)=>{
+    const cls=['g1','g2','g3'][i]||'';
+    return '<div class="rank '+(x.id===DB.active?'me':'')+'">'+
+      '<div class="no '+cls+'">'+(i+1)+'</div>'+
+      '<div class="nm">'+esc(x.u.name)+(x.id===DB.active?' <span style="font-size:11px;color:#c4b5fd">（当前）</span>':'')+
+        '<span style="display:block;font-size:11px;color:#7b80a4">今天学习 '+minutesOf(x.u,today())+' 分钟 · 打卡 '+x.u.checkins.length+' 天</span></div>'+
+      '<div class="pt">'+x.u.points+'</div>'+
+    '</div>';
+  }).join('');
+  el('rankList').querySelectorAll('.rank').forEach((r,i)=>{
+    r.onclick=()=>{
+      const id=arr[i].id;
+      if(id===DB.active) return;
+      DB.active=id; save(); renderAll();
+      toast('已切换到档案：'+DB.users[id].name);
+    };
+  });
+  applyGrade(false);
+}
+el('renameBtn').onclick=()=>{
+  const n=prompt('你的名字', U().name);
+  if(n && n.trim()){ U().name=n.trim().slice(0,12); save(); renderAll(); toast('名字已更新'); }
+};
+el('addUser').onclick=()=>{
+  const n=prompt('新档案的名字（例如：弟弟 / 同桌小明）');
+  if(!n || !n.trim()) return;
+  const id='u'+Date.now();
+  DB.users[id]=newUser(n.trim().slice(0,12));
+  DB.active=id; save(); renderAll(); toast('已添加并切换到新档案');
+};
+el('exportBtn').onclick=()=>{
+  const data=JSON.stringify(DB,null,2);
+  const blob=new Blob([data],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='HKC学习台数据-'+today()+'.json';
+  a.click();
+  toast('已导出 JSON 数据');
+};
+el('clearBtn').onclick=()=>{
+  if(!confirm('确定清空当前档案（'+U().name+'）的全部学习记录吗？此操作不可恢复。')) return;
+  DB.users[DB.active]=newUser(U().name);
+  save(); renderAll(); toast('已清空当前档案');
+};
+el('goalSave').onclick=()=>{
+  const u=U();
+  const gm=Math.min(300, Math.max(5, Math.round(Number(el('goalMinInput').value)||30)));
+  const gq=Math.min(200, Math.max(5, Math.round(Number(el('goalQInput').value)||20)));
+  u.settings.goalMin=gm; u.settings.goalQ=gq;
+  save(); renderMe(); renderGoal();
+  toast('目标已保存：每天 '+gm+' 分钟 · '+gq+' 道题');
+};
+el('eyeToggle').onchange=()=>{
+  U().settings.eye=el('eyeToggle').checked;
+  save();
+  eyeAt=Date.now();
+  toast(U().settings.eye?'已开启护眼提醒':'已关闭护眼提醒');
+};
+el('importBtn').onclick=()=>el('importFile').click();
+el('importFile').onchange=(ev)=>{
+  const f=ev.target.files && ev.target.files[0];
+  if(!f) return;
+  const fr=new FileReader();
+  fr.onload=()=>{
+    try{
+      const d=JSON.parse(fr.result);
+      let src=null;
+      if(d && d.users && d.active && d.users[d.active]) src=normalize(JSON.parse(JSON.stringify(d.users[d.active])));
+      else if(d && (Array.isArray(d.checkins)||typeof d.points==='number')) src=normalize(JSON.parse(JSON.stringify(d)));
+      if(!src) throw new Error('bad');
+      if(!confirm('用导入的数据覆盖当前档案（'+U().name+'）吗？')) return;
+      DB.users[DB.active]=src;
+      save(); renderAll(); renderMyWords();
+      toast('导入成功，积分 '+src.points);
+    }catch(err){ toast('导入失败：这不是学习台导出的数据文件'); }
+  };
+  fr.readAsText(f);
+  ev.target.value='';
+};
+
+/* ================= 年级设置 ================= */
+function gradeOf(u){ return (u.settings && u.settings.grade) || 3; }
+function poemPool(){
+  const g=gradeOf(U());
+  return g<=2 ? POEMS.slice(0,5) : g<=4 ? POEMS.slice(0,7) : POEMS.slice();
+}
+function wordPool(){
+  const g=gradeOf(U());
+  const maxLen = g<=2?5 : g<=4?7 : 20;
+  const arr=allWords().filter(w=>w[0].length<=maxLen);
+  return arr.length>=12 ? arr : allWords();
+}
+function applyGrade(showTip){
+  const g=gradeOf(U());
+  document.querySelectorAll('#gradeChips .chip').forEach(c=>c.classList.toggle('on', Number(c.dataset.grade)===g));
+  el('gradeTip').textContent = g<=2 ? '一二年级：20 以内加减、5 个字母内短单词、5 首短诗'
+    : g<=4 ? '三四年级：两位数加减 + 乘法口诀、7 首古诗'
+    : '五六年级：三位数混合运算和除法、全部 10 首古诗';
+  const want = g<=2?'easy' : g<=4?'normal' : 'hard';
+  MATH.diff=want;
+  document.querySelectorAll('#diffChips .chip').forEach(c=>c.classList.toggle('on', c.dataset.diff===want));
+  if(showTip) toast('已按 ' + g + ' 年级调整难度');
+}
+document.querySelectorAll('#gradeChips .chip').forEach(c=>c.onclick=()=>{
+  U().settings.grade=Number(c.dataset.grade);
+  save(); applyGrade(true); renderMe();
+});
+
+/* ================= 家长中心 ================= */
+const hasDesktop = !!window.hkc;
+let parentOpen = false;
+if(hasDesktop && window.hkc.onToast) window.hkc.onToast(t=>toast(t));
+
+async function renderParent(){
+  if(!hasDesktop){
+    el('parentWeb').style.display='';
+    el('parentGate').style.display='none';
+    el('parentBody').style.display='none';
+    return;
+  }
+  el('parentWeb').style.display='none';
+  const s = await window.hkc.getSettings();
+  if(!s.hasPw) parentOpen = true;
+  if(!parentOpen){
+    el('parentGate').style.display='';
+    el('parentBody').style.display='none';
+    el('gateTip').textContent='输入家长密码';
+    return;
+  }
+  el('parentGate').style.display='none';
+  el('parentBody').style.display='';
+  el('limOn').checked=!!s.limits.enabled;
+  el('limStart').value=s.limits.start;
+  el('limEnd').value=s.limits.end;
+  el('limMin').value=s.limits.dailyMin;
+  document.querySelectorAll('#dayChips .chip').forEach(c=>c.classList.toggle('on',(s.limits.days||[]).includes(Number(c.dataset.day))));
+  el('remOn').checked=!!s.remote.enabled;
+  el('remPass').textContent=s.remote.pass;
+  el('remUrls').innerHTML = (s.urls && s.urls.length) ? s.urls.map(u=>'<div>'+esc(u)+'</div>').join('') : '（没检测到局域网地址，检查一下 Wi-Fi）';
+  renderBlocked(s.blocked || []);
+  try{ el('autoOn').checked = await window.hkc.autoStartState(); }catch(e){}
+}
+function renderBlocked(list){
+  const box=el('appList');
+  if(!list.length){ box.textContent='还没有禁止的程序'; return; }
+  box.innerHTML = list.map(n=>'<div class="todo" style="margin-bottom:8px"><div class="txt" style="font-size:13.5px">'+esc(n)+'</div><button class="btn sm ghost" data-ub="'+esc(n)+'">解除</button></div>').join('');
+  box.querySelectorAll('[data-ub]').forEach(b=>b.onclick=async()=>{
+    const r=await window.hkc.unblock(b.dataset.ub); toast(r.msg || '已解除'); renderParent();
+  });
+}
+if(hasDesktop){
+  el('gateBtn').onclick=async()=>{
+    const r=await window.hkc.verify(el('gatePw').value);
+    if(!r.ok){ el('gateTip').textContent='密码不对，再试一次'; return; }
+    parentOpen=true; el('gatePw').value=''; renderParent();
+  };
+  el('gatePw').addEventListener('keydown',e=>{ if(e.key==='Enter') el('gateBtn').click(); });
+  el('pwSave').onclick=async()=>{
+    const a=el('newPw').value, b=el('newPw2').value;
+    if(a.length<4){ toast('密码至少 4 位'); return; }
+    if(a!==b){ toast('两次输入不一样'); return; }
+    await window.hkc.setPassword(a);
+    el('newPw').value=''; el('newPw2').value='';
+    toast('家长密码已保存'); renderParent();
+  };
+  document.querySelectorAll('#dayChips .chip').forEach(c=>c.onclick=()=>c.classList.toggle('on'));
+  el('limSave').onclick=async()=>{
+    const days=[].slice.call(document.querySelectorAll('#dayChips .chip.on')).map(c=>Number(c.dataset.day));
+    await window.hkc.save({ limits:{ enabled: el('limOn').checked, days: days,
+      start: el('limStart').value || '16:00', end: el('limEnd').value || '21:00',
+      dailyMin: Number(el('limMin').value) || 120 } });
+    toast('已保存使用时间设置'); renderParent();
+  };
+  el('appAdd').onclick=async()=>{
+    let n=el('appName').value.trim();
+    if(!n) return;
+    if(!/\.exe$/i.test(n)) n += '.exe';
+    const r=await window.hkc.block(n);
+    toast(r.msg || '已加入'); el('appName').value=''; renderParent();
+  };
+  el('appRefresh').onclick=async()=>{
+    const list=await window.hkc.procs();
+    el('procBox').innerHTML = list.slice(0,15).map(p=>
+      '<div class="todo" style="margin-bottom:8px"><div class="txt" style="font-size:13px">'+esc(p.name)+'</div>'+
+      '<button class="btn sm ghost" data-k="'+esc(p.name)+'">结束</button></div>').join('') || '<div class="sub">没有可管理的程序</div>';
+    el('procBox').querySelectorAll('[data-k]').forEach(b=>b.onclick=async()=>{
+      const r=await window.hkc.kill(b.dataset.k); toast(r.msg || '已结束');
+      const row=b.closest('.todo'); if(row) row.remove();
+    });
+  };
+  el('protectOn').onclick=async()=>{ const r=await window.hkc.protect(true); toast(r.msg); };
+  el('protectOff').onclick=async()=>{ const r=await window.hkc.protect(false); toast(r.msg); };
+  el('remOn').onchange=async()=>{
+    await window.hkc.setRemote(el('remOn').checked);
+    toast(el('remOn').checked ? '遥控服务已开启' : '遥控服务已关闭');
+    setTimeout(renderParent, 800);
+  };
+  el('fwBtn').onclick=async()=>{
+    el('fwTip').textContent='正在请求管理员权限，弹窗里点「是」…';
+    const r=await window.hkc.firewall();
+    el('fwTip').textContent=(r && r.msg) || '已提交';
+    toast((r && r.msg) || '已提交');
+  };
+  el('remPassNew').onclick=async()=>{
+    const np = Math.random().toString(36).slice(2,8);
+    await window.hkc.save({ remote:{ pass: np } });
+    toast('新遥控密码：' + np); renderParent();
+  };
+  el('autoOn').onchange=async()=>{
+    const r=await window.hkc.autoStart(el('autoOn').checked); toast(r.msg);
+  };
+  el('wolCheck').onclick=async()=>{
+    el('wolOut').textContent='检查中…';
+    const r=await window.hkc.wolInfo();
+    el('wolOut').textContent = r.text || '没拿到结果';
+  };
+}
+
+/* ================= 时长统计 ================= */
+let lastAct=Date.now();
+['mousemove','keydown','click','touchstart','scroll'].forEach(ev=>{
+  document.addEventListener(ev,()=>{lastAct=Date.now();},{passive:true});
+});
+setInterval(()=>{
+  if(document.visibilityState!=='visible') return;
+  if(Date.now()-lastAct>180000) return;
+  const u=U(), t=today();
+  u.seconds[t]=(u.seconds[t]||0)+5;
+  save();
+  if(currentPage==='today'){
+    el('sToday').innerHTML=minutesOf(u,t)+'<small>分钟</small>';
+    renderBars('bars7', u);
+    renderGoal();
+  }
+},5000);
+
+/* ================= 护眼提醒 ================= */
+let eyeAt=Date.now();
+setInterval(()=>{
+  const on=U().settings.eye;
+  if(!on || document.visibilityState!=='visible' || Date.now()-lastAct>180000){ eyeAt=Date.now(); return; }
+  if(Date.now()-eyeAt>=40*60000){
+    eyeAt=Date.now();
+    toast('👀 护眼提醒：已经学了 40 分钟，抬头看远处 20 秒，喝口水');
+  }
+},30000);
+
+/* ================= 键盘快捷键 ================= */
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ mask.classList.remove('on'); return; }
+  const tag=(e.target.tagName||'').toLowerCase();
+  if(tag==='input'||tag==='textarea'||tag==='select') return;
+  const map={'1':'today','2':'practice','3':'wrong','4':'focus','5':'me','6':'parent'};
+  if(map[e.key]) go(map[e.key]);
+});
+
+/* ================= 渲染入口 ================= */
+function renderAll(){
+  renderToday();
+  if(currentPage==='wrong') renderWrong();
+  if(currentPage==='focus') renderFocus();
+  if(currentPage==='me') renderMe();
+  if(currentPage==='practice'){
+    const tab=document.querySelector('#practiceTabs .chip.on').dataset.tab;
+    if(tab==='code') renderCode();
+    if(tab==='poem') renderPoemSetup();
+    if(tab==='word') renderMyWords();
+  }
+  if(currentPage==='parent') renderParent();
+  el('miniPoints').textContent=U().points;
+  el('miniName').textContent=U().name;
+}
+checkAch();
+renderAll();
+renderFocus();
+drawPomo();
+applyGrade(false);
+</script>
+</body>
+</html>
