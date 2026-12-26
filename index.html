@@ -342,5 +342,63 @@
     });
   });
 </script>
+
+<style>
+#hkcMirror{position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;align-items:center;gap:8px;
+  padding:10px 14px;border-radius:999px;background:linear-gradient(135deg,#8b5cf6,#3b82f6);color:#fff;
+  font:600 13px/1 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;border:0;cursor:pointer;
+  box-shadow:0 10px 24px rgba(59,130,246,.35);opacity:.94;transition:transform .15s,opacity .15s}
+#hkcMirror:hover{transform:translateY(-2px);opacity:1}
+#hkcMirror small{font-weight:500;opacity:.85;font-size:11px}
+@media(max-width:520px){#hkcMirror{right:10px;bottom:10px;padding:9px 12px;font-size:12px}}
+</style>
+<button id="hkcMirror" type="button" title="切换下载线路">
+  <span id="hkcMirrorTxt">下载线路：国内加速 1</span><small>点我换</small>
+</button>
+<script>
+(function () {
+  var MIRRORS = [
+    { label: '国内加速 1', prefix: 'https://ghproxy.net/' },
+    { label: '国内加速 2', prefix: 'https://gh-proxy.org/' },
+    { label: '国内加速 3', prefix: 'https://gh-proxy.com/' },
+    { label: 'GitHub 直连', prefix: '' }
+  ];
+  var RE = /^https:\/\/github\.com\/[^/]+\/[^/]+\/releases\/download\//;
+  var idx = parseInt(localStorage.getItem('hkc_mirror') || '0', 10);
+  if (!(idx >= 0 && idx < MIRRORS.length)) idx = 0;
+
+  function apply() {
+    var m = MIRRORS[idx];
+    var links = document.querySelectorAll('a[href]');
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      var raw = a.getAttribute('data-raw');
+      if (!raw) {
+        var h = a.getAttribute('href') || '';
+        // 反解已有镜像前缀
+        for (var k = 0; k < MIRRORS.length; k++) {
+          var pf = MIRRORS[k].prefix;
+          if (pf && h.indexOf(pf) === 0) { h = h.slice(pf.length); break; }
+        }
+        if (RE.test(h)) { raw = h; a.setAttribute('data-raw', raw); }
+      }
+      if (raw) a.setAttribute('href', m.prefix ? m.prefix + raw : raw);
+    }
+    var t = document.getElementById('hkcMirrorTxt');
+    if (t) t.textContent = '下载线路：' + m.label;
+  }
+
+  window.addEventListener('DOMContentLoaded', apply);
+  setTimeout(apply, 600);
+
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('#hkcMirror') : null;
+    if (!b) return;
+    idx = (idx + 1) % MIRRORS.length;
+    localStorage.setItem('hkc_mirror', String(idx));
+    apply();
+  });
+})();
+</script>
 </body>
 </html>
