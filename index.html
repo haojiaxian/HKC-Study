@@ -151,6 +151,7 @@
     <div class="brand"><b>HKC 学习台</b><span>v1.3 · 电脑 2 个包 + 手机 2 个包</span></div>
     <div class="sp"></div>
     <a class="mini" href="#dl">下载</a>
+    <a class="mini" href="#boot">开机自连</a>
     <a class="mini" href="#app">手机 App</a>
     <a class="mini" href="#phone">浏览器方式</a>
     <a class="mini" href="#faq">常见问题</a>
@@ -161,7 +162,7 @@
 <header class="hero wrap" id="dl">
   <span class="pill"><i class="dot"></i>四个安装包 · 各装各的 · 无捆绑</span>
   <h1>学习台和遥控器，<em>电脑手机都是分开的两个包</em></h1>
-  <p class="sub">电脑上是两个安装包，手机上也是两个 APK。想装哪个点哪个，装完各自能在系统里单独卸载。手机装成 App 以后不用再记 IP、不用打开浏览器。</p>
+  <p class="sub">电脑上是两个安装包，手机上也是两个 APK。想装哪个点哪个，装完各自能在系统里单独卸载。手机装成 App 以后不用再记 IP、不用打开浏览器。<br><b>v1.3 起：电脑开机就自己在托盘里跑着，不用你去打开学习台，手机和遥控器直接就能连。</b></p>
 
   <div class="dlgrid">
     <div class="dlcard rv">
@@ -169,8 +170,8 @@
       <span class="os win">WINDOWS</span>
       <h3>HKC 学习台</h3>
       <div class="sz">安装包 · 196 MB</div>
-      <p>打卡、口算、背单词、古诗、编程闯关、错题本、番茄钟、年级设置，以及家长中心（密码、时间限制、限制程序、防重装重置）。</p>
-      <a class="btn p" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.2.0/HKC-Study-Setup-v1.2.0.exe" download><span>⬇</span><span>下载电脑版</span></a>
+      <p>打卡、口算、背单词、古诗、编程闯关、错题本、番茄钟、年级设置，以及家长中心（密码、时间限制、限制程序、防重装重置）。<b>勾上「开机后台运行」后，开机就在托盘里静默待着，手机不等人打开就能连。</b></p>
+      <a class="btn p" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.3.0/HKC-Study-Setup-v1.3.0.exe" download><span>⬇</span><span>下载电脑版</span></a>
     </div>
 
     <div class="dlcard rv">
@@ -179,7 +180,7 @@
       <h3>HKC 遥控器</h3>
       <div class="sz">安装包 · 196 MB</div>
       <p>专门远程连这台电脑上的学习台：实时画面、鼠标键盘直控、传文件、锁屏、管程序、电源控制，自动扫描局域网。</p>
-      <a class="btn p" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.2.0/HKC-Remote-Setup-v1.2.0.exe" download><span>⬇</span><span>下载电脑版</span></a>
+      <a class="btn p" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.3.0/HKC-Remote-Setup-v1.3.0.exe" download><span>⬇</span><span>下载电脑版</span></a>
     </div>
 
     <div class="dlcard rv">
@@ -270,13 +271,23 @@
   <p class="lead rv" style="margin-top:16px">电脑换了 IP 或者换了 Wi-Fi，把地址里的 <code>192.168.10.6</code> 换成新的：学习台 →「家长中心 → 遥控」里直接显示当前可用地址。遥控密码默认 <code>hkc1234</code>，连过一次就不用再输。</p>
 </section>
 
+<section id="boot" class="wrap">
+  <h2 class="rv">开机就能连，不用先打开学习台</h2>
+  <p class="lead rv">v1.3 的新行为：开机后学习台自己在托盘里跑起来 —— 桌面不弹窗口、任务栏也不占位置，但遥控服务（8765）和视频通道已经开着，手机和遥控器直接连得上。</p>
+  <div class="steps">
+    <div class="step rv"><div class="n">1</div><h4>勾一次就够了</h4><p>家长中心 →「开机后台运行」勾上。装 v1.3 时已经默认写进注册表，不用再点。</p></div>
+    <div class="step rv"><div class="n">2</div><h4>开机什么都不用点</h4><p>右下角托盘出现 HKC 图标，桌面上没有任何窗口；手机打开「HKC遥控器」，直接进画面。</p></div>
+    <div class="step rv"><div class="n">3</div><h4>点 ✕ 不会退出</h4><p>关窗口只是收进托盘，服务继续跑；真要彻底关掉：右键托盘图标 →「退出」。</p></div>
+  </div>
+</section>
+
 <section id="how" class="wrap">
   <h2 class="rv">三步装好（电脑端）</h2>
   <p class="lead rv">不需要解压、不需要装运行库、不需要管理员权限。</p>
   <div class="steps">
-    <div class="step rv"><div class="n">1</div><h4>先下载学习台</h4><p>得到 <code>HKC学习台_安装包_v1.2.exe</code>，196 MB。遥控器包可以等会儿再下。</p></div>
+    <div class="step rv"><div class="n">1</div><h4>先下载学习台</h4><p>得到 <code>HKC学习台_安装包_v1.3.exe</code>，196 MB。遥控器包可以等会儿再下。</p></div>
     <div class="step rv"><div class="n">2</div><h4>双击安装，一次只装一个</h4><p>选安装位置（默认 <code>%LOCALAPPDATA%\Programs\HKC 学习台</code>），点「立即安装」，进度条走完就好。</p></div>
-    <div class="step rv"><div class="n">3</div><h4>要远程就再装遥控器</h4><p>下载 <code>HKC遥控器_安装包_v1.2.exe</code> 双击装一遍，桌面出现「HKC 遥控器」。卸载可以分别卸。</p></div>
+    <div class="step rv"><div class="n">3</div><h4>要远程就再装遥控器</h4><p>下载 <code>HKC遥控器_安装包_v1.3.exe</code> 双击装一遍，桌面出现「HKC 遥控器」。卸载可以分别卸。</p></div>
   </div>
 </section>
 
@@ -284,6 +295,7 @@
   <h2 class="rv">常见问题</h2>
   <p class="lead rv">都是实际踩过的坑，先看这里。</p>
   <div class="faq">
+    <details class="rv"><summary>开机后不打开学习台，手机也能连上吗？</summary><p>能。v1.3 起，家长中心里的「开机后台运行」勾上以后，开机会自动启动学习台，但只在<b>托盘</b>里静默运行：桌面没有窗口、任务栏不占位，遥控服务（8765）和视频通道照样开着，手机和遥控器直接连得上，不用你先去点开学习台。<br>要彻底关掉才连不上：右键托盘图标 →「退出」。顺带一个好处：使用时间限制也从开机就生效了。</p></details>
     <details class="rv"><summary>为什么电脑、手机都是两个包，不能合成一个？</summary><p>因为学习台和遥控器是两个独立程序。合成一个包容易出现「装一个带出另一个」，卸载也纠缠。现在四个包分开：电脑学习台、电脑遥控器、手机学习台、手机遥控器，各自独立安装、独立卸载。</p></details>
     <details class="rv"><summary>安装包里有捆绑软件吗？</summary><p>没有。电脑包里只有对应程序自己的文件和一个卸载程序；手机 APK 里只有一个网页容器和页面本身，不申请通讯录、位置、短信这些权限，只要联网权限（遥控器要用）。</p></details>
     <details class="rv"><summary>华为手机打不开 http://192.168.10.6:8765/m 是怎么回事？</summary><p>两个原因：① 地址写成了 <code>https://</code>，这台电脑的遥控服务是 <b>http</b>，https 一定连不上，改成 <code>http://192.168.10.6:8765/m</code>；② 华为浏览器把局域网地址当搜索词，或者拦了非加密页面，换 Chrome / Edge / 夸克，或者干脆装上面的「遥控器手机版」APK，App 内部直接连，不受浏览器限制。<br>另外确认手机和电脑在同一个 Wi-Fi，电脑上学习台是开着的。</p></details>
@@ -300,8 +312,8 @@
     <h2>四个包，想装哪个装哪个</h2>
     <p>电脑：学习台 196 MB / 遥控器 196 MB · 手机：学习台 APK 0.2 MB / 遥控器 APK 0.05 MB</p>
     <div class="row">
-      <a class="btn p lg" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.2.0/HKC-Study-Setup-v1.2.0.exe" download><span>⬇</span><span>电脑学习台</span></a>
-      <a class="btn s lg" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.2.0/HKC-Remote-Setup-v1.2.0.exe" download><span>⬇</span><span>电脑遥控器</span></a>
+      <a class="btn p lg" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.3.0/HKC-Study-Setup-v1.3.0.exe" download><span>⬇</span><span>电脑学习台</span></a>
+      <a class="btn s lg" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.3.0/HKC-Remote-Setup-v1.3.0.exe" download><span>⬇</span><span>电脑遥控器</span></a>
       <a class="btn s lg" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.3.0/HKC-Study-Mobile-v1.0.apk" download><span>📱</span><span>手机学习台</span></a>
       <a class="btn s lg" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.3.0/HKC-Remote-Mobile-v1.0.apk" download><span>🕹️</span><span>手机遥控器</span></a>
     </div>
@@ -310,7 +322,7 @@
 
 <footer>
   HKC 学习台 · 自己做的小工具，给小学生用<br>
-  四个包：HKC学习台_安装包_v1.2.exe / HKC遥控器_安装包_v1.2.exe / HKC学习台_手机版_v1.0.apk / HKC遥控器_手机版_v1.0.apk<br>
+  四个包：HKC学习台_安装包_v1.3.exe / HKC遥控器_安装包_v1.3.exe / HKC学习台_手机版_v1.0.apk / HKC遥控器_手机版_v1.0.apk<br>
   卸载：Windows 设置 → 应用 → 分别卸载 · 安卓 长按图标 → 卸载
 </footer>
 
