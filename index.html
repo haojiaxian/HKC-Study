@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HKC 学习台 · 下载安装（学习台 / 遥控器 / 手机版）</title>
-<link rel="icon" href="icon-192.png">
+<title>HKC 学习台 · 下载安装（电脑 2 个包 + 手机 2 个包）</title>
 <style>
   :root{
     --bg:#080a14;
@@ -55,22 +54,25 @@
   h1{font-size:clamp(32px,5vw,56px);line-height:1.16;letter-spacing:-.5px;margin:22px 0 16px;font-weight:800}
   h1 em{font-style:normal;background:linear-gradient(120deg,#c084fc,#60a5fa 60%,#38bdf8);
     -webkit-background-clip:text;background-clip:text;color:transparent}
-  .sub{color:var(--tx2);font-size:17px;max-width:660px;margin:0 auto 30px}
+  .sub{color:var(--tx2);font-size:17px;max-width:700px;margin:0 auto 30px}
   .meta{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;color:var(--tx3);font-size:12.5px}
   .meta i{font-style:normal;color:#8fd3a8}
 
-  /* 三个下载卡 */
-  .dlgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px;text-align:left}
-  .dlcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 22px;
+  .dlgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px;text-align:left}
+  .dlcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px;
     overflow:hidden;transition:.26s;display:flex;flex-direction:column}
   .dlcard:hover{transform:translateY(-3px);border-color:rgba(168,85,247,.42);background:rgba(255,255,255,.065)}
   .dlcard::after{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--grad);opacity:.85}
   .dlcard .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;margin-bottom:13px;
     background:linear-gradient(135deg,rgba(168,85,247,.26),rgba(59,130,246,.26));border:1px solid rgba(168,85,247,.32)}
-  .dlcard h3{font-size:17px;margin-bottom:4px}
-  .dlcard .sz{color:var(--tx3);font-size:12.5px;margin-bottom:12px}
-  .dlcard p{font-size:13.4px;color:var(--tx2);line-height:1.7;flex:1}
+  .dlcard h3{font-size:16.5px;margin-bottom:4px}
+  .dlcard .sz{color:var(--tx3);font-size:12.3px;margin-bottom:11px}
+  .dlcard p{font-size:13.2px;color:var(--tx2);line-height:1.68;flex:1}
   .dlcard .btn{margin-top:16px;justify-content:center}
+  .os{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;margin-bottom:9px;
+    letter-spacing:.5px}
+  .os.win{color:#93c5fd;background:rgba(59,130,246,.16);border:1px solid rgba(59,130,246,.34)}
+  .os.and{color:#86efac;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.32)}
 
   section{padding:34px 0}
   h2{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.2px;margin-bottom:8px}
@@ -129,6 +131,9 @@
   .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.9,.3,1)}
   .rv.in{opacity:1;transform:none}
 
+  @media (max-width:1040px){
+    .dlgrid{grid-template-columns:1fr 1fr}
+  }
   @media (max-width:900px){
     .dlgrid{grid-template-columns:1fr}
     .cards,.shots,.steps{grid-template-columns:1fr}
@@ -143,126 +148,135 @@
 <nav>
   <div class="wrap">
     <div class="logo">HKC</div>
-    <div class="brand"><b>HKC 学习台</b><span>v1.2 · 两个电脑包 + 手机版</span></div>
+    <div class="brand"><b>HKC 学习台</b><span>v1.3 · 电脑 2 个包 + 手机 2 个包</span></div>
     <div class="sp"></div>
     <a class="mini" href="#dl">下载</a>
-    <a class="mini" href="#shots">界面预览</a>
-    <a class="mini" href="#phone">手机版</a>
+    <a class="mini" href="#app">手机 App</a>
+    <a class="mini" href="#phone">浏览器方式</a>
     <a class="mini" href="#faq">常见问题</a>
     <a class="btn p sm" href="#dl">下载</a>
   </div>
 </nav>
 
 <header class="hero wrap" id="dl">
-  <span class="pill"><i class="dot"></i>v1.0 正式版 · 三个包各装各的 · 无捆绑</span>
-  <h1>两个安装包，<em>各装各的</em></h1>
-  <p class="sub">学习台和遥控器现在是两个独立的安装包，想装哪个点哪个，装完各自能在「设置 → 应用」里单独卸载；手机不用装包，浏览器打开就能用，还能添加到桌面变成图标。</p>
+  <span class="pill"><i class="dot"></i>四个安装包 · 各装各的 · 无捆绑</span>
+  <h1>学习台和遥控器，<em>电脑手机都是分开的两个包</em></h1>
+  <p class="sub">电脑上是两个安装包，手机上也是两个 APK。想装哪个点哪个，装完各自能在系统里单独卸载。手机装成 App 以后不用再记 IP、不用打开浏览器。</p>
 
   <div class="dlgrid">
     <div class="dlcard rv">
       <div class="ico">📚</div>
+      <span class="os win">WINDOWS</span>
       <h3>HKC 学习台</h3>
-      <div class="sz">Windows 安装包 · 196 MB</div>
-      <p>打卡、口算、背单词、古诗、编程闯关、错题本、番茄钟、年级设置，以及家长中心（密码、使用时间限制、限制程序、防重装重置）。</p>
-      <a class="btn p" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.2.0/HKC-Study-Setup-v1.2.0.exe" download><span>⬇</span><span>下载学习台</span></a>
+      <div class="sz">安装包 · 196 MB</div>
+      <p>打卡、口算、背单词、古诗、编程闯关、错题本、番茄钟、年级设置，以及家长中心（密码、时间限制、限制程序、防重装重置）。</p>
+      <a class="btn p" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.2.0/HKC-Study-Setup-v1.2.0.exe" download><span>⬇</span><span>下载电脑版</span></a>
     </div>
 
     <div class="dlcard rv">
       <div class="ico">🎮</div>
+      <span class="os win">WINDOWS</span>
       <h3>HKC 遥控器</h3>
-      <div class="sz">Windows 安装包 · 196 MB</div>
-      <p>专门远程连这台电脑上的学习台：高清视频画面、鼠标键盘直控、传文件、锁屏、管程序、电源控制，自动扫描局域网。</p>
-      <a class="btn p" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.2.0/HKC-Remote-Setup-v1.2.0.exe" download><span>⬇</span><span>下载遥控器</span></a>
+      <div class="sz">安装包 · 196 MB</div>
+      <p>专门远程连这台电脑上的学习台：实时画面、鼠标键盘直控、传文件、锁屏、管程序、电源控制，自动扫描局域网。</p>
+      <a class="btn p" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.2.0/HKC-Remote-Setup-v1.2.0.exe" download><span>⬇</span><span>下载电脑版</span></a>
     </div>
 
     <div class="dlcard rv">
       <div class="ico">📱</div>
-      <h3>手机版</h3>
-      <div class="sz">不用装包 · 浏览器打开</div>
-      <p>手机浏览器输入电脑的局域网地址就能用：一个是学习台手机版，一个是遥控电脑。加到桌面后跟 App 一样全屏打开。</p>
-      <a class="btn s" href="#phone"><span>→</span><span>手机怎么用（3 步）</span></a>
-      <a class="btn s" href="HKC-Study-Mobile.html" download style="margin-top:10px"><span>⬇</span><span>下载手机版单文件（90 KB）</span></a>
+      <span class="os and">ANDROID · APK</span>
+      <h3>学习台手机版</h3>
+      <div class="sz">APK · 0.2 MB · 安卓 5.0+</div>
+      <p>手机上的学习台 App：打卡、口算、背单词、古诗、错题本、番茄钟，打开就能用，不用输网址，记录存在手机里。</p>
+      <a class="btn p" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.3.0/HKC-Study-Mobile-v1.0.apk" download><span>⬇</span><span>下载 APK</span></a>
+    </div>
+
+    <div class="dlcard rv">
+      <div class="ico">🕹️</div>
+      <span class="os and">ANDROID · APK</span>
+      <h3>遥控器手机版</h3>
+      <div class="sz">APK · 0.05 MB · 安卓 5.0+</div>
+      <p>手机上的遥控 App：打开填一次电脑地址，之后自动连；实时画面、点一下＝左键、连点两下＝右键、免密直进。</p>
+      <a class="btn p" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.3.0/HKC-Remote-Mobile-v1.0.apk" download><span>⬇</span><span>下载 APK</span></a>
     </div>
   </div>
 
   <div class="meta" style="margin-top:20px">
-    <span><i>✓</i> 两个包分开装</span>
+    <span><i>✓</i> 四个包分开装</span>
     <span><i>✓</i> 不捆绑任何东西</span>
     <span><i>✓</i> 不想用就单独卸</span>
-    <span>Windows 10 / 11 64 位</span>
+    <span>Windows 10 / 11 64 位 · 安卓 5.0 以上</span>
   </div>
 </header>
 
-<section class="wrap">
-  <h2 class="rv">两个程序各管什么</h2>
-  <p class="lead rv">装哪个都行。学习台可以在没有遥控器的电脑上单独用；遥控器必须连着装着学习台的那台电脑才有画面。</p>
+<section class="wrap" id="app">
+  <h2 class="rv">手机两个 App，各管什么</h2>
+  <p class="lead rv">跟电脑上一样是分开的两个包：一个学习台、一个遥控器。两个都能单独装、单独卸。</p>
   <div class="cards">
     <div class="card rv">
-      <div class="ico">📚</div>
-      <h3>HKC 学习台（主程序）</h3>
-      <div class="tagline">单独安装 · 196 MB · 桌面图标「HKC 学习台」</div>
+      <div class="ico">📱</div>
+      <h3>学习台手机版（0.2 MB）</h3>
+      <div class="tagline">桌面图标「HKC学习台」· 免登录 · 离线可用</div>
       <ul>
-        <li>每日打卡、口算练习、背单词、古诗默写</li>
-        <li>错题本自动收错题，能随机重练</li>
-        <li>编程闯关、番茄钟专注、成就与档案排行榜</li>
-        <li>年级设置：换年级自动调口算难度、古诗和单词范围</li>
-        <li>家长中心：家长密码、使用时间限制、限制程序、防重装重置</li>
-        <li>内置遥控服务，手机/遥控器连的就是它</li>
+        <li>打卡、口算、背单词、古诗默写、编程闯关</li>
+        <li>错题本、番茄钟、成就与档案</li>
+        <li>打开就是学习台首页，没有地址栏、没有浏览器按钮</li>
+        <li>记录保存在手机本地，关掉再开还在</li>
+        <li>零流量也能用，不用连电脑</li>
       </ul>
-      <a class="btn p" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.2.0/HKC-Study-Setup-v1.2.0.exe" download><span>⬇</span><span>下载学习台安装包（196 MB）</span></a>
+      <a class="btn p" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.3.0/HKC-Study-Mobile-v1.0.apk" download><span>⬇</span><span>下载学习台 APK</span></a>
     </div>
     <div class="card rv">
-      <div class="ico">🎮</div>
-      <h3>HKC 遥控器（配套程序）</h3>
-      <div class="tagline">单独安装 · 196 MB · 桌面图标「HKC 遥控器」</div>
+      <div class="ico">🕹️</div>
+      <h3>遥控器手机版（0.05 MB）</h3>
+      <div class="tagline">桌面图标「HKC遥控器」· 只需填一次电脑地址</div>
       <ul>
-        <li>高清视频通道：1080p、最高 60 帧、硬件编码，不再是卡顿的截图</li>
-        <li>画面里点一下就点鼠标，勾上键盘接管直接打键盘</li>
-        <li>自动扫描局域网找电脑，不用记 IP；也能直接填地址</li>
-        <li>传文件：浏览、下载、上传</li>
-        <li>锁屏 / 解锁 / 发提示 / 结束程序 / 禁止程序</li>
-        <li>电源：睡眠、关机、重启、取消</li>
+        <li>实时视频画面（WebRTC 硬件编码，不是截图拼的）</li>
+        <li>画面里 <b>点一下＝左键单击</b>，<b>连点两下＝右键单击</b></li>
+        <li>第一面填电脑地址（如 192.168.10.6），之后自动记住</li>
+        <li>连过一次就永久免密，直接进控制页</li>
+        <li>画质四档：原生分辨率 / 高帧率 / 1080p / 流畅 720p</li>
       </ul>
-      <a class="btn p" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.2.0/HKC-Remote-Setup-v1.2.0.exe" download><span>⬇</span><span>下载遥控器安装包（196 MB）</span></a>
+      <a class="btn p" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.3.0/HKC-Remote-Mobile-v1.0.apk" download><span>⬇</span><span>下载遥控器 APK</span></a>
     </div>
+  </div>
+
+  <div class="steps" style="margin-top:22px">
+    <div class="step rv"><div class="n">1</div><h4>下载后点开安装</h4><p>点上面的按钮下 APK，在手机通知栏或「文件管理 → 下载」里点它，选「安装」。</p></div>
+    <div class="step rv"><div class="n">2</div><h4>允许安装未知应用</h4><p>华为提示「已禁止安装」时：设置 → 安全 → 更多安全设置 → 安装外部来源应用 → 找到浏览器/文件管理 → 允许。</p></div>
+    <div class="step rv"><div class="n">3</div><h4>打开就能用</h4><p>学习台直接进首页；遥控器第一次填电脑 IP（电脑家长中心里能看到），点「连接电脑」。</p></div>
   </div>
 </section>
 
 <section id="shots" class="wrap">
   <h2 class="rv">长什么样</h2>
-  <p class="lead rv">都是真实运行时的截图，第一张就是双击安装包会看到的界面（两个包是同样的界面，只是装的东西不同）。</p>
+  <p class="lead rv">都是真实运行时的截图，第一张是双击电脑安装包会看到的界面。</p>
   <div class="shots">
-    <div class="shot rv"><img src="img/installer.png" alt="安装程序界面"><div class="cap"><b>安装程序</b> · 只装一个程序、选位置、实时进度条</div></div>
+    <div class="shot rv"><img src="img/installer.png" alt="安装程序界面"><div class="cap"><b>电脑安装程序</b> · 只装一个程序、选位置、实时进度条</div></div>
     <div class="shot rv"><img src="img/study.png" alt="学习台界面"><div class="cap"><b>学习台</b> · 每日打卡、目标进度、30 天热力图</div></div>
-    <div class="shot rv"><img src="img/remote.png" alt="遥控器界面"><div class="cap"><b>遥控器</b> · 高清画面 + 设备信息 + 文件/程序/电源</div></div>
-    <div class="shot rv"><img src="img/mobile.png" alt="手机遥控界面"><div class="cap"><b>手机遥控</b> · 浏览器打开就能用，触摸板当鼠标</div></div>
+    <div class="shot rv"><img src="img/remote.png" alt="遥控器界面"><div class="cap"><b>电脑遥控器</b> · 实时画面 + 设备信息 + 文件/程序/电源</div></div>
+    <div class="shot rv"><img src="img/mobile.png" alt="手机遥控界面"><div class="cap"><b>手机遥控</b> · 触摸板当鼠标，点一下左键、连点两下右键</div></div>
   </div>
 </section>
 
 <section id="phone" class="wrap">
-  <h2 class="rv">手机版怎么用</h2>
-  <p class="lead rv">手机不用装安装包。先让手机和电脑连同一个 Wi-Fi，然后在手机浏览器里输入下面任意一个地址（端口都是 8765）。</p>
+  <h2 class="rv">不想装 App？浏览器也能用</h2>
+  <p class="lead rv">电脑上的学习台开着，手机和电脑连同一个 Wi-Fi，在手机浏览器里输入下面地址（端口都是 8765）。注意前面必须是 <code>http://</code>，写成 <code>https://</code> 一定打不开。</p>
   <div class="addr rv">
     <div><span>手机端首页</span>http://192.168.10.6:8765/</div>
     <div><span>学习台手机版</span>http://192.168.10.6:8765/s</div>
     <div><span>遥控这台电脑</span>http://192.168.10.6:8765/m</div>
   </div>
-  <p class="lead rv" style="margin-top:16px">电脑换了 IP 或者换了 Wi-Fi，地址里的 <code>192.168.10.6</code> 要换成新的：打开学习台 →「家长中心 → 遥控」，那里会直接显示当前可用的四个地址，手机上照着输就行。遥控密码默认 <code>hkc1234</code>。</p>
-
-  <div class="steps" style="margin-top:8px">
-    <div class="step rv"><div class="n">1</div><h4>手机连同一个 Wi-Fi</h4><p>必须和电脑在同一个路由器下，用流量的手机连不上局域网地址。</p></div>
-    <div class="step rv"><div class="n">2</div><h4>浏览器输入地址</h4><p>华为/荣耀浏览器容易把地址当搜索词，打不开就换 Chrome、Edge 或夸克，地址前面要带 <code>http://</code>。</p></div>
-    <div class="step rv"><div class="n">3</div><h4>添加到桌面</h4><p>打开页面 → 点浏览器右上角「…」→「添加到主屏幕」。之后点桌面图标就全屏打开，跟装的 App 一样。</p></div>
-  </div>
+  <p class="lead rv" style="margin-top:16px">电脑换了 IP 或者换了 Wi-Fi，把地址里的 <code>192.168.10.6</code> 换成新的：学习台 →「家长中心 → 遥控」里直接显示当前可用地址。遥控密码默认 <code>hkc1234</code>，连过一次就不用再输。</p>
 </section>
 
 <section id="how" class="wrap">
   <h2 class="rv">三步装好（电脑端）</h2>
   <p class="lead rv">不需要解压、不需要装运行库、不需要管理员权限。</p>
   <div class="steps">
-    <div class="step rv"><div class="n">1</div><h4>先下载学习台</h4><p>得到 <code>https://github.com/haojiaxian/HKC-Study/releases/download/v1.2.0/HKC-Study-Setup-v1.2.0.exe</code>，196 MB。遥控器包可以等会儿再下。</p></div>
+    <div class="step rv"><div class="n">1</div><h4>先下载学习台</h4><p>得到 <code>HKC学习台_安装包_v1.2.exe</code>，196 MB。遥控器包可以等会儿再下。</p></div>
     <div class="step rv"><div class="n">2</div><h4>双击安装，一次只装一个</h4><p>选安装位置（默认 <code>%LOCALAPPDATA%\Programs\HKC 学习台</code>），点「立即安装」，进度条走完就好。</p></div>
-    <div class="step rv"><div class="n">3</div><h4>要远程就再装遥控器</h4><p>下载 <code>https://github.com/haojiaxian/HKC-Study/releases/download/v1.2.0/HKC-Remote-Setup-v1.2.0.exe</code> 双击装一遍，桌面出现「HKC 遥控器」。卸载时两个可以在「设置 → 应用」里分别卸。</p></div>
+    <div class="step rv"><div class="n">3</div><h4>要远程就再装遥控器</h4><p>下载 <code>HKC遥控器_安装包_v1.2.exe</code> 双击装一遍，桌面出现「HKC 遥控器」。卸载可以分别卸。</p></div>
   </div>
 </section>
 
@@ -270,33 +284,34 @@
   <h2 class="rv">常见问题</h2>
   <p class="lead rv">都是实际踩过的坑，先看这里。</p>
   <div class="faq">
-    <details class="rv"><summary>为什么分成两个安装包？</summary><p>这样你只想要学习台就只装学习台，不占多余空间；遥控器以后要重新装、单独卸都不会碰到学习台。两个包都装好之后，功能跟以前合成一个包的时候完全一样。</p></details>
-    <details class="rv"><summary>安装包里有捆绑软件吗？</summary><p>没有。每个包里只有对应程序自己的文件和一个卸载程序，不装浏览器插件、不改主页、不装其他软件、不动你原本的学习记录。</p></details>
-    <details class="rv"><summary>两个都装完占多少空间？</summary><p>各约 358 MB，加起来 716 MB 左右。安装时还会临时多占一些，装完自动清掉，建议 C 盘留 2 GB。</p></details>
-        <details class="rv"><summary>能开 12K 和 100 帧吗？</summary><p>通道参数已经开到 12K（11520×6480）和 120 帧，但画面有多少取决于这台电脑的屏幕：现在这台是 1920×1080 / 60Hz，所以上限就是 1080p 60 帧，想要 12K 100 帧得换 12K 120Hz 的屏（目前市面上基本没有）。手机上点「最高画质 · 原生分辨率」是满分辨率 60 帧（实测 1920×1080、52～56 帧）；点「高帧率（100 帧优先）」会优先保帧率，分辨率可能降到 960×540 左右。</p></details>    <details class="rv"><summary>监控画面为什么之前很卡？现在能到多少帧？</summary><p>老版本是靠一张张截图拼出来的画面（每张要重新截屏一次），最高也就 6～8 帧，所以卡。现在换成真正的视频流（WebRTC 硬件编码）：实测电脑端发送 55～60 帧、1080p，画面里拖动鼠标跟手，手机上点「高清 1080p」就能用；网络慢时可以切「流畅 720p」。</p></details>
-    <details class="rv"><summary>能不能看 4K？</summary><p>能设成 4K，但前提是这台电脑的屏幕本身是 4K ——现在的屏幕是 1920×1080，抓屏最多只能抓到 1080p，放大到 4K 只会变糊。等你换了 4K 显示器，画面会直接跟着变成 4K。</p></details>
+    <details class="rv"><summary>为什么电脑、手机都是两个包，不能合成一个？</summary><p>因为学习台和遥控器是两个独立程序。合成一个包容易出现「装一个带出另一个」，卸载也纠缠。现在四个包分开：电脑学习台、电脑遥控器、手机学习台、手机遥控器，各自独立安装、独立卸载。</p></details>
+    <details class="rv"><summary>安装包里有捆绑软件吗？</summary><p>没有。电脑包里只有对应程序自己的文件和一个卸载程序；手机 APK 里只有一个网页容器和页面本身，不申请通讯录、位置、短信这些权限，只要联网权限（遥控器要用）。</p></details>
+    <details class="rv"><summary>华为手机打不开 http://192.168.10.6:8765/m 是怎么回事？</summary><p>两个原因：① 地址写成了 <code>https://</code>，这台电脑的遥控服务是 <b>http</b>，https 一定连不上，改成 <code>http://192.168.10.6:8765/m</code>；② 华为浏览器把局域网地址当搜索词，或者拦了非加密页面，换 Chrome / Edge / 夸克，或者干脆装上面的「遥控器手机版」APK，App 内部直接连，不受浏览器限制。<br>另外确认手机和电脑在同一个 Wi-Fi，电脑上学习台是开着的。</p></details>
+    <details class="rv"><summary>手机 App 里的学习记录和电脑版同步吗？</summary><p>不同步。手机 App 里的打卡、单词、错题存在手机本地（手机自己的存储里），电脑上的记录在电脑上。以后要做同步得两边都联网走同一个账号，现在还没做。</p></details>
+    <details class="rv"><summary>监控画面为什么之前很卡？现在能到多少帧？</summary><p>老版本是靠一张张截图拼出来的画面（每张要重新截屏一次），最高也就 6～8 帧。现在换成真正的视频流（WebRTC 硬件编码）：实测电脑端发送 55～60 帧、1080p，手机端收到 52～56 帧，拖动鼠标跟手。网络慢时切「流畅 720p」。</p></details>
+    <details class="rv"><summary>能开 12K 和 100 帧吗？</summary><p>通道参数已经开到 12K（11520×6480）和 120 帧，但画面多少取决于这台电脑的屏幕：现在这台是 1920×1080 / 60Hz，上限就是 1080p 60 帧，要 12K 100 帧得换 12K 120Hz 的屏。手机上「最高画质 · 原生分辨率」是满分辨率 60 帧；「高帧率（100 帧优先）」会保帧率、分辨率降到 960×540 左右。</p></details>
     <details class="rv"><summary>家长密码忘了怎么办？</summary><p>家长密码存在你自己的电脑里（<code>%APPDATA%\HKC学习台\parent.json</code>），忘了就删这个文件，重新设置一个。</p></details>
-    <details class="rv"><summary>手机上打不开遥控地址？</summary><p>手机和电脑要连同一个 Wi-Fi，地址必须带 <code>http://</code> 一起输入。华为/荣耀浏览器会把局域网地址当搜索词，换 Chrome、Edge 或夸克；还不行就去电脑的「家长中心」点「手机打不开？点这里放行防火墙」。</p></details>
-    <details class="rv"><summary>遥控器能在外网用吗？</summary><p>目前是局域网（同一个 Wi-Fi 里）。出门在外要连家里电脑需要做内网穿透或路由器端口映射，安全上也要更小心，所以默认没开。</p></details>
-    <details class="rv"><summary>能不能真的让孩子一点漏洞都没有？</summary><p>家长中心能挡住绝大多数情况：使用时间限制、限制程序、防重装/重置。但技术上做不到绝对——安全模式、PE 启动盘、BIOS 都能绕过任何软件。真要彻底管住，最好再给孩子单独开一个标准用户账户。</p></details>
+    <details class="rv"><summary>遥控器能在外网用吗？</summary><p>目前是局域网（同一个 Wi-Fi 里）。出门在外连家里电脑需要内网穿透或路由器端口映射，安全上也要更小心，所以默认没开。</p></details>
   </div>
 </section>
 
 <div class="wrap">
   <div class="cta rv">
-    <h2>想装哪个就装哪个</h2>
-    <p>学习台 196 MB · 遥控器 196 MB · 手机版免安装 · Windows 10/11 64 位</p>
+    <h2>四个包，想装哪个装哪个</h2>
+    <p>电脑：学习台 196 MB / 遥控器 196 MB · 手机：学习台 APK 0.2 MB / 遥控器 APK 0.05 MB</p>
     <div class="row">
-      <a class="btn p lg" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.2.0/HKC-Study-Setup-v1.2.0.exe" download><span>⬇</span><span>下载学习台</span></a>
-      <a class="btn s lg" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.2.0/HKC-Remote-Setup-v1.2.0.exe" download><span>⬇</span><span>下载遥控器</span></a>
-      <a class="btn s lg" href="#phone"><span>📱</span><span>手机版怎么用</span></a>
+      <a class="btn p lg" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.2.0/HKC-Study-Setup-v1.2.0.exe" download><span>⬇</span><span>电脑学习台</span></a>
+      <a class="btn s lg" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.2.0/HKC-Remote-Setup-v1.2.0.exe" download><span>⬇</span><span>电脑遥控器</span></a>
+      <a class="btn s lg" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.3.0/HKC-Study-Mobile-v1.0.apk" download><span>📱</span><span>手机学习台</span></a>
+      <a class="btn s lg" href="https://github.com/haojiaxian/HKC-Study/releases/download/v1.3.0/HKC-Remote-Mobile-v1.0.apk" download><span>🕹️</span><span>手机遥控器</span></a>
     </div>
   </div>
 </div>
 
 <footer>
   HKC 学习台 · 自己做的小工具，给小学生用<br>
-  安装包：https://github.com/haojiaxian/HKC-Study/releases/download/v1.2.0/HKC-Study-Setup-v1.2.0.exe / https://github.com/haojiaxian/HKC-Study/releases/download/v1.2.0/HKC-Remote-Setup-v1.2.0.exe（各 196 MB）· 卸载：设置 → 应用 → 分别卸载
+  四个包：HKC学习台_安装包_v1.2.exe / HKC遥控器_安装包_v1.2.exe / HKC学习台_手机版_v1.0.apk / HKC遥控器_手机版_v1.0.apk<br>
+  卸载：Windows 设置 → 应用 → 分别卸载 · 安卓 长按图标 → 卸载
 </footer>
 
 <script>
@@ -318,5 +333,3 @@
 </script>
 </body>
 </html>
-
-
